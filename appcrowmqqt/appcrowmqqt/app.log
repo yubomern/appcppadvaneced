@@ -1,0 +1,339 @@
+[2025-10-10 00:42:58] CONF loaded
+[2025-10-10 00:45:39] CONF loaded
+[2025-10-10 00:55:30] CONF loaded
+[2025-10-10 01:01:34] CONF loaded
+[2025-10-10 01:11:33] CONF loaded
+[2025-10-10 01:16:49] CONF loaded
+[2025-10-10 01:17:13] 2025-10-10 01:17:13 | sender | sent | id=device42 cmd=ALARM exec=false
+[2025-10-10 01:17:13] 2025-10-10 01:17:13 | publisher | published | id=device42 cmd=ALARM exec=false
+[2025-10-10 01:17:13] PUBLISHED id=device42
+[2025-10-10 01:17:13] RECEIVER executing id=device42 cmd=ALARM
+[2025-10-10 01:17:13] 2025-10-10 01:17:13 | receiver | executed | id=device42 cmd=ALARM exec=true
+[2025-10-10 01:17:13] SENDREC published device/device42/resp
+[2025-10-10 01:17:13] 2025-10-10 01:17:13 | sendrec | response_sent | id= cmd={"command":"ALARM","id":"device42","execute":"true","status":"ok"} exec=true
+[2025-10-10 01:17:31] 2025-10-10 01:17:31 | sender | sent | id=device477 cmd=ALARM exec=false
+[2025-10-10 01:17:31] 2025-10-10 01:17:31 | publisher | published | id=device477 cmd=ALARM exec=false
+[2025-10-10 01:17:31] PUBLISHED id=device477
+[2025-10-10 01:17:31] RECEIVER executing id=device477 cmd=ALARM
+[2025-10-10 01:17:31] 2025-10-10 01:17:31 | receiver | executed | id=device477 cmd=ALARM exec=true
+[2025-10-10 01:17:31] SENDREC published device/device477/resp
+[2025-10-10 01:17:31] 2025-10-10 01:17:31 | sendrec | response_sent | id= cmd={"command":"ALARM","id":"device477","execute":"true","status":"ok"} exec=true
+[2025-10-10 01:20:10] CONF loaded
+[2025-10-10 01:20:20] 2025-10-10 01:20:20 | sender | sent | id=device477 cmd=ALARM exec=false
+[2025-10-10 01:20:20] 2025-10-10 01:20:20 | publisher | published | id=device477 cmd=ALARM exec=false
+[2025-10-10 01:20:20] PUBLISHED id=device477
+[2025-10-10 01:20:20] RECEIVER executing id=device477 cmd=ALARM
+[2025-10-10 01:20:20] 2025-10-10 01:20:20 | receiver | executed | id=device477 cmd=ALARM exec=true
+[2025-10-10 01:20:20] SENDREC published device/device477/resp
+[2025-10-10 01:20:20] 2025-10-10 01:20:20 | sendrec | response_sent | id= cmd={"command":"ALARM","id":"device477","execute":"true","status":"ok"} exec=true
+[2025-10-10 01:20:27] 2025-10-10 01:20:27 | receiver_manual | manual_response | id=device477 cmd= exec=true
+[2025-10-10 01:20:27] SENDREC published device/device477/resp
+[2025-10-10 01:20:27] 2025-10-10 01:20:27 | sendrec | response_sent | id= cmd={"id":"device477","execute":"true"} exec=true
+[2025-10-10 01:21:05] 2025-10-10 01:21:05 | sender | sent | id=device446 cmd=ALARM exec=false
+[2025-10-10 01:21:05] 2025-10-10 01:21:05 | publisher | published | id=device446 cmd=ALARM exec=false
+[2025-10-10 01:21:05] PUBLISHED id=device446
+[2025-10-10 01:21:05] RECEIVER executing id=device446 cmd=ALARM
+[2025-10-10 01:21:05] 2025-10-10 01:21:05 | receiver | executed | id=device446 cmd=ALARM exec=true
+[2025-10-10 01:21:05] SENDREC published device/device446/resp
+[2025-10-10 01:21:05] 2025-10-10 01:21:05 | sendrec | response_sent | id= cmd={"command":"ALARM","id":"device446","execute":"true","status":"ok"} exec=true
+[2025-10-10 01:21:11] 2025-10-10 01:21:11 | sender | sent | id=device476 cmd=ALARM exec=false
+[2025-10-10 01:21:11] 2025-10-10 01:21:11 | publisher | published | id=device476 cmd=ALARM exec=false
+[2025-10-10 01:21:11] PUBLISHED id=device476
+[2025-10-10 01:21:11] RECEIVER executing id=device476 cmd=ALARM
+[2025-10-10 01:21:12] 2025-10-10 01:21:12 | receiver | executed | id=device476 cmd=ALARM exec=true
+[2025-10-10 01:21:12] SENDREC published device/device476/resp
+[2025-10-10 01:21:12] 2025-10-10 01:21:12 | sendrec | response_sent | id= cmd={"command":"ALARM","id":"device476","execute":"true","status":"ok"} exec=true
+[2025-10-10 01:21:14] 2025-10-10 01:21:14 | receiver_manual | manual_response | id=device476 cmd= exec=true
+[2025-10-10 01:21:14] SENDREC published device/device476/resp
+[2025-10-10 01:21:14] 2025-10-10 01:21:14 | sendrec | response_sent | id= cmd={"id":"device476","execute":"true"} exec=true
+[2025-10-10 01:21:18] 2025-10-10 01:21:18 | receiver_manual | manual_response | id=device476 cmd= exec=false
+[2025-10-10 01:21:18] SENDREC published device/device476/resp
+[2025-10-10 01:21:18] 2025-10-10 01:21:18 | sendrec | response_sent | id= cmd={"id":"device476","execute":"false"} exec=true
+[2025-10-10 01:28:53] CONF loaded
+[2025-10-10 01:39:03] CONF loaded
+[2025-10-10 01:39:21] 2025-10-10 01:39:21 | sender | sent | id=device42 cmd=ALARM exec=false | client_id=
+[2025-10-10 01:39:21] 2025-10-10 01:39:21 | publisher | published | id=device42 cmd=ALARM exec=false | client_id=
+[2025-10-10 01:39:21] PUBLISHED id=device42 client_id=
+[2025-10-10 01:39:21] RECEIVER executing id=device42 cmd=ALARM client_id=
+[2025-10-10 01:39:22] 2025-10-10 01:39:22 | receiver | executed | id=device42 cmd=ALARM exec=true | client_id=
+[2025-10-10 01:39:22] SENDREC published device/device42/resp
+[2025-10-10 01:39:22] 2025-10-10 01:39:22 | sendrec | response_sent | id= cmd={"client_id":"","command":"ALARM","id":"device42","execute":"true","status":"ok"} exec=true | client_id=
+[2025-10-10 01:39:53] 2025-10-10 01:39:53 | sender | sent | id=device77 cmd=ALARM exec=false | client_id=
+[2025-10-10 01:39:54] 2025-10-10 01:39:54 | publisher | published | id=device77 cmd=ALARM exec=false | client_id=
+[2025-10-10 01:39:54] PUBLISHED id=device77 client_id=
+[2025-10-10 01:39:54] RECEIVER executing id=device77 cmd=ALARM client_id=
+[2025-10-10 01:39:54] 2025-10-10 01:39:54 | receiver | executed | id=device77 cmd=ALARM exec=true | client_id=
+[2025-10-10 01:39:54] SENDREC published device/device77/resp
+[2025-10-10 01:39:54] 2025-10-10 01:39:54 | sendrec | response_sent | id= cmd={"client_id":"","command":"ALARM","id":"device77","execute":"true","status":"ok"} exec=true | client_id=
+[2025-10-10 01:40:23] 2025-10-10 01:40:23 | sender | sent | id=device88 cmd=ALARM exec=false | client_id=
+[2025-10-10 01:40:23] 2025-10-10 01:40:23 | publisher | published | id=device88 cmd=ALARM exec=false | client_id=
+[2025-10-10 01:40:23] PUBLISHED id=device88 client_id=
+[2025-10-10 01:40:23] RECEIVER executing id=device88 cmd=ALARM client_id=
+[2025-10-10 01:40:24] 2025-10-10 01:40:24 | receiver | executed | id=device88 cmd=ALARM exec=true | client_id=
+[2025-10-10 01:40:24] SENDREC published device/device88/resp
+[2025-10-10 01:40:24] 2025-10-10 01:40:24 | sendrec | response_sent | id= cmd={"client_id":"","command":"ALARM","id":"device88","execute":"true","status":"ok"} exec=true | client_id=
+[2025-10-10 01:52:46] CONF loaded
+[2025-10-10 01:52:59] 2025-10-10 01:52:59 | sender | sent | id=device42 cmd=ALARM exec=false | client_id=
+[2025-10-10 01:53:21] 2025-10-10 01:53:21 | publisher | published | id=device42 cmd=ALARM exec=false | client_id=
+[2025-10-10 01:53:21] PUBLISHED id=device42 client_id=
+[2025-10-10 01:53:21] RECEIVER executing id=device42 cmd=ALARM client_id=
+[2025-10-10 01:53:21] 2025-10-10 01:53:21 | receiver | executed | id=device42 cmd=ALARM exec=true | client_id=
+[2025-10-10 01:53:42] SENDREC published device/device42/resp
+[2025-10-10 01:53:54] 2025-10-10 01:53:54 | sender | sent | id=device48 cmd=ALARM exec=false | client_id=
+[2025-10-10 01:54:03] 2025-10-10 01:54:03 | sendrec | response_sent | id= cmd={"client_id":"","command":"ALARM","id":"device42","execute":"true","status":"ok"} exec=true | client_id=
+[2025-10-10 01:54:03] 2025-10-10 01:54:03 | receiver_manual | manual_response | id=device42 cmd= exec=true | client_id=
+[2025-10-10 01:54:03] SENDREC published device/device42/resp
+[2025-10-10 01:54:15] 2025-10-10 01:54:15 | publisher | published | id=device48 cmd=ALARM exec=false | client_id=
+[2025-10-10 01:54:15] PUBLISHED id=device48 client_id=
+[2025-10-10 01:54:15] RECEIVER executing id=device48 cmd=ALARM client_id=
+[2025-10-10 01:54:15] 2025-10-10 01:54:15 | receiver | executed | id=device48 cmd=ALARM exec=true | client_id=
+[2025-10-10 01:54:17] 2025-10-10 01:54:17 | sender | sent | id=device48 cmd=ALARM exec=false | client_id=
+[2025-10-10 01:54:22] 2025-10-10 01:54:22 | receiver_manual | manual_response | id=device48 cmd= exec=true | client_id=
+[2025-10-10 01:54:25] 2025-10-10 01:54:25 | sendrec | response_sent | id= cmd={"client_id":"","id":"device42","execute":"true"} exec=true | client_id=
+[2025-10-10 01:54:25] SENDREC published device/device48/resp
+[2025-10-10 01:54:39] 2025-10-10 01:54:39 | publisher | published | id=device48 cmd=ALARM exec=false | client_id=
+[2025-10-10 01:54:39] PUBLISHED id=device48 client_id=
+[2025-10-10 01:54:39] RECEIVER executing id=device48 cmd=ALARM client_id=
+[2025-10-10 01:54:39] 2025-10-10 01:54:39 | receiver | executed | id=device48 cmd=ALARM exec=true | client_id=
+[2025-10-10 02:03:36] App started
+[2025-10-10 02:11:54] CONF loaded
+[2025-10-10 02:12:19] 2025-10-10 02:12:19 | sender | sent | id=device42 cmd=ALARM exec=false | client_id=
+[2025-10-10 02:12:41] 2025-10-10 02:12:41 | publisher | published | id=device42 cmd=ALARM exec=false | client_id=
+[2025-10-10 02:12:41] PUBLISHED id=device42 client_id=
+[2025-10-10 02:12:41] RECEIVER executing id=device42 cmd=ALARM client_id=
+[2025-10-10 02:12:41] 2025-10-10 02:12:41 | receiver | executed | id=device42 cmd=ALARM exec=true | client_id=
+[2025-10-10 02:18:01] CONF loaded
+[2025-10-10 02:18:29] 2025-10-10 02:18:29 | sender | sent | id=device42 cmd=ALARM exec=false | client_id=client_id_mqqt01
+[2025-10-10 02:18:50] 2025-10-10 02:18:50 | publisher | published | id=device42 cmd=ALARM exec=false | client_id=client_id_mqqt01
+[2025-10-10 02:18:50] PUBLISHED id=device42 client_id=client_id_mqqt01
+[2025-10-10 02:18:50] RECEIVER executing id=device42 cmd=ALARM client_id=client_id_mqqt01
+[2025-10-10 02:18:51] 2025-10-10 02:18:51 | receiver | executed | id=device42 cmd=ALARM exec=true | client_id=client_id_mqqt01
+[2025-10-10 02:19:12] SENDREC published device/device42/resp
+[2025-10-10 02:19:33] 2025-10-10 02:19:33 | sendrec | response_sent | id= cmd={"client_id":"client_id_mqqt01","command":"ALARM","id":"device42","execute":"true","status":"ok"} exec=true | client_id=
+[2025-10-10 02:48:57] CONF loaded
+[2025-10-10 02:49:20] 2025-10-10 02:49:20 | sender | sent | id=device42 cmd=ALARM exec=false | client_id=client_id_mqqt0
+[2025-10-10 02:49:42] 2025-10-10 02:49:42 | publisher | published | id=device42 cmd=ALARM exec=false | client_id=client_id_mqqt0
+[2025-10-10 02:49:42] PUBLISHED id=device42 client_id=client_id_mqqt0
+[2025-10-10 02:49:42] RECEIVER executing id=device42 cmd=ALARM client_id=client_id_mqqt0
+[2025-10-10 02:49:42] 2025-10-10 02:49:42 | receiver | executed | id=device42 cmd=ALARM exec=true | client_id=client_id_mqqt0
+[2025-10-10 02:50:03] SENDREC published device/device42/resp
+[2025-10-10 02:50:05] 2025-10-10 02:50:05 | sender | sent | id=device42 cmd=ALARM exec=false | client_id=client_id_mqqt0
+[2025-10-10 02:50:24] 2025-10-10 02:50:24 | sender | sent | id=device4278 cmd=ALARM exec=false | client_id=client_id_mqqt0
+[2025-10-10 02:50:24] 2025-10-10 02:50:24 | sendrec | response_sent | id= cmd={"client_id":"client_id_mqqt0","command":"ALARM","id":"device42","execute":"true","status":"ok"} exec=true | client_id=
+[2025-10-10 02:50:27] 2025-10-10 02:50:27 | publisher | published | id=device42 cmd=ALARM exec=false | client_id=client_id_mqqt0
+[2025-10-10 02:50:27] PUBLISHED id=device42 client_id=client_id_mqqt0
+[2025-10-10 02:50:27] RECEIVER executing id=device42 cmd=ALARM client_id=client_id_mqqt0
+[2025-10-10 02:50:27] 2025-10-10 02:50:27 | receiver | executed | id=device42 cmd=ALARM exec=true | client_id=client_id_mqqt0
+[2025-10-10 02:50:48] 2025-10-10 02:50:48 | publisher | published | id=device4278 cmd=ALARM exec=false | client_id=client_id_mqqt0
+[2025-10-10 02:50:48] PUBLISHED id=device4278 client_id=client_id_mqqt0
+[2025-10-10 02:50:48] SENDREC published device/device42/resp
+[2025-10-10 02:50:48] RECEIVER executing id=device4278 cmd=ALARM client_id=client_id_mqqt0
+[2025-10-10 02:50:48] 2025-10-10 02:50:48 | receiver | executed | id=device4278 cmd=ALARM exec=true | client_id=client_id_mqqt0
+[2025-10-10 02:51:03] 2025-10-10 02:51:03 | sender | sent | id=device4278 cmd=ALARM exec=false | client_id=client_id_mqqt0
+[2025-10-10 02:51:09] 2025-10-10 02:51:09 | sendrec | response_sent | id= cmd={"client_id":"client_id_mqqt0","command":"ALARM","id":"device42","execute":"true","status":"ok"} exec=true | client_id=
+[2025-10-10 02:51:09] SENDREC published device/device4278/resp
+[2025-10-10 02:51:12] 2025-10-10 02:51:12 | sender | sent | id=device4278 cmd=ALARM exec=false | client_id=client_id_mqqt0
+[2025-10-10 02:51:23] 2025-10-10 02:51:23 | sender | sent | id=device4278 cmd=ALARMED exec=false | client_id=client_id_mqqt014
+[2025-10-10 02:51:24] 2025-10-10 02:51:24 | publisher | published | id=device4278 cmd=ALARM exec=false | client_id=client_id_mqqt0
+[2025-10-10 02:51:24] PUBLISHED id=device4278 client_id=client_id_mqqt0
+[2025-10-10 02:51:24] RECEIVER executing id=device4278 cmd=ALARM client_id=client_id_mqqt0
+[2025-10-10 02:51:24] 2025-10-10 02:51:24 | receiver | executed | id=device4278 cmd=ALARM exec=true | client_id=client_id_mqqt0
+[2025-10-10 02:51:30] 2025-10-10 02:51:30 | sendrec | response_sent | id= cmd={"client_id":"client_id_mqqt0","command":"ALARM","id":"device4278","execute":"true","status":"ok"} exec=true | client_id=
+[2025-10-10 02:51:45] 2025-10-10 02:51:45 | publisher | published | id=device4278 cmd=ALARM exec=false | client_id=client_id_mqqt0
+[2025-10-10 02:51:45] PUBLISHED id=device4278 client_id=client_id_mqqt0
+[2025-10-10 02:51:45] SENDREC published device/device4278/resp
+[2025-10-10 02:51:45] RECEIVER executing id=device4278 cmd=ALARM client_id=client_id_mqqt0
+[2025-10-10 02:51:45] 2025-10-10 02:51:45 | receiver | executed | id=device4278 cmd=ALARM exec=true | client_id=client_id_mqqt0
+[2025-10-10 02:52:06] 2025-10-10 02:52:06 | publisher | published | id=device4278 cmd=ALARMED exec=false | client_id=client_id_mqqt014
+[2025-10-10 02:52:06] PUBLISHED id=device4278 client_id=client_id_mqqt014
+[2025-10-10 02:52:06] 2025-10-10 02:52:06 | sendrec | response_sent | id= cmd={"client_id":"client_id_mqqt0","command":"ALARM","id":"device4278","execute":"true","status":"no"} exec=true | client_id=
+[2025-10-10 02:52:06] RECEIVER executing id=device4278 cmd=ALARMED client_id=client_id_mqqt014
+[2025-10-10 02:52:07] SENDREC published device/device4278/resp
+[2025-10-10 02:52:07] 2025-10-10 02:52:07 | receiver | executed | id=device4278 cmd=ALARMED exec=true | client_id=client_id_mqqt014
+[2025-10-10 02:52:28] 2025-10-10 02:52:28 | sendrec | response_sent | id= cmd={"client_id":"client_id_mqqt0","command":"ALARM","id":"device4278","execute":"true","status":"no"} exec=true | client_id=
+[2025-10-10 02:52:28] SENDREC published device/device4278/resp
+[2025-10-10 02:52:49] 2025-10-10 02:52:49 | sendrec | response_sent | id= cmd={"client_id":"client_id_mqqt014","command":"ALARMED","id":"device4278","execute":"true","status":"ok"} exec=true | client_id=
+[2025-10-10 02:53:08] 2025-10-10 02:53:08 | sender | sent | id=device4278 cmd=ALARMED exec=false | client_id=AppvbClient
+[2025-10-10 02:53:29] 2025-10-10 02:53:29 | publisher | published | id=device4278 cmd=ALARMED exec=false | client_id=AppvbClient
+[2025-10-10 02:53:29] PUBLISHED id=device4278 client_id=AppvbClient
+[2025-10-10 02:53:29] RECEIVER executing id=device4278 cmd=ALARMED client_id=AppvbClient
+[2025-10-10 02:53:30] 2025-10-10 02:53:30 | receiver | executed | id=device4278 cmd=ALARMED exec=true | client_id=AppvbClient
+[2025-10-10 02:53:51] SENDREC published device/device4278/resp
+[2025-10-10 02:54:12] 2025-10-10 02:54:12 | sendrec | response_sent | id= cmd={"client_id":"AppvbClient","command":"ALARMED","id":"device4278","execute":"true","status":"ok"} exec=true | client_id=
+[2025-10-10 02:55:23] 2025-10-10 02:55:23 | sender | sent | id=device4278 cmd=ALARMED exec=false | client_id=AppvbClient
+[2025-10-10 02:55:44] 2025-10-10 02:55:44 | publisher | published | id=device4278 cmd=ALARMED exec=false | client_id=AppvbClient
+[2025-10-10 02:55:44] PUBLISHED id=device4278 client_id=AppvbClient
+[2025-10-10 02:55:44] RECEIVER executing id=device4278 cmd=ALARMED client_id=AppvbClient
+[2025-10-10 02:55:44] 2025-10-10 02:55:44 | receiver | executed | id=device4278 cmd=ALARMED exec=true | client_id=AppvbClient
+[2025-10-10 02:56:05] SENDREC published device/device4278/resp
+[2025-10-10 05:57:51] 2025-10-10 05:57:51 | sendrec | response_sent | id= cmd={"client_id":"AppvbClient","command":"ALARMED","id":"device4278","execute":"true","status":"ok"} exec=true | client_id=
+[2025-10-14 00:29:21] CONF loaded
+[2025-10-14 00:29:52] 2025-10-14 00:29:52 | sender | sent | id=device42 cmd=ALARM exec=false | client_id=client_id_mqqt0
+[2025-10-14 00:29:56] 2025-10-14 00:29:56 | receiver_manual | manual_response | id= cmd= exec=true | client_id=
+[2025-10-14 00:29:56] SENDREC published device//resp
+[2025-10-14 00:30:13] 2025-10-14 00:30:13 | publisher | published | id=device42 cmd=ALARM exec=false | client_id=client_id_mqqt0
+[2025-10-14 00:30:13] PUBLISHED id=device42 client_id=client_id_mqqt0
+[2025-10-14 00:30:13] RECEIVER executing id=device42 cmd=ALARM client_id=client_id_mqqt0
+[2025-10-14 00:30:14] 2025-10-14 00:30:14 | receiver | executed | id=device42 cmd=ALARM exec=true | client_id=client_id_mqqt0
+[2025-10-14 00:30:17] 2025-10-14 00:30:17 | sendrec | response_sent | id= cmd={"client_id":"","id":"","execute":"true"} exec=true | client_id=
+[2025-10-14 00:30:30] 2025-10-14 00:30:30 | sender | sent | id=device42 cmd=ALARM exec=false | client_id=client_id_mqqt0
+[2025-10-14 00:30:35] SENDREC published device/device42/resp
+[2025-10-14 00:30:51] 2025-10-14 00:30:51 | publisher | published | id=device42 cmd=ALARM exec=false | client_id=client_id_mqqt0
+[2025-10-14 00:30:51] PUBLISHED id=device42 client_id=client_id_mqqt0
+[2025-10-14 00:30:51] RECEIVER executing id=device42 cmd=ALARM client_id=client_id_mqqt0
+[2025-10-14 00:30:51] 2025-10-14 00:30:51 | receiver | executed | id=device42 cmd=ALARM exec=true | client_id=client_id_mqqt0
+[2025-10-14 00:30:56] 2025-10-14 00:30:56 | sendrec | response_sent | id= cmd={"client_id":"client_id_mqqt0","command":"ALARM","id":"device42","execute":"true","status":"ok"} exec=true | client_id=
+[2025-10-14 00:31:12] SENDREC published device/device42/resp
+[2025-10-14 00:31:33] 2025-10-14 00:31:33 | sendrec | response_sent | id= cmd={"client_id":"client_id_mqqt0","command":"ALARM","id":"device42","execute":"true","status":"ok"} exec=true | client_id=
+[2025-10-14 00:33:18] SENDREC stopped
+[2025-10-14 00:33:18] RECEIVER stopped
+[2025-10-14 01:10:44] CONF loaded
+[2025-10-14 01:13:25] CONF loaded
+[2025-10-14 01:13:50] 2025-10-14 01:13:50 | sender | sent | id=device42 cmd=ALARM exec=false | client_id=client_id_mqqt0
+[2025-10-14 01:13:58] 2025-10-14 01:13:58 | sender | sent | id=device42 cmd=ALARM exec=false | client_id=client_id_mqqt0
+[2025-10-14 01:14:11] 2025-10-14 01:14:11 | publisher | published | id=device42 cmd=ALARM exec=false | client_id=client_id_mqqt0
+[2025-10-14 01:14:11] PUBLISHED id=device42 client_id=client_id_mqqt0
+[2025-10-14 01:14:11] RECEIVER executing id=device42 cmd=ALARM client_id=client_id_mqqt0
+[2025-10-14 01:14:12] 2025-10-14 01:14:12 | receiver | executed | id=device42 cmd=ALARM exec=true | client_id=client_id_mqqt0
+[2025-10-14 01:14:13] 2025-10-14 01:14:13 | sender | sent | id=device42 cmd=ALARM exec=false | client_id=client_id_mqqt0
+[2025-10-14 01:14:20] 2025-10-14 01:14:20 | receiver_manual | manual_response | id=device42 cmd= exec=true | client_id=
+[2025-10-14 01:14:20] SENDREC published device/device42/resp
+[2025-10-14 01:14:33] 2025-10-14 01:14:33 | publisher | published | id=device42 cmd=ALARM exec=false | client_id=client_id_mqqt0
+[2025-10-14 01:14:33] PUBLISHED id=device42 client_id=client_id_mqqt0
+[2025-10-14 01:14:33] RECEIVER executing id=device42 cmd=ALARM client_id=client_id_mqqt0
+[2025-10-14 01:14:33] 2025-10-14 01:14:33 | receiver | executed | id=device42 cmd=ALARM exec=true | client_id=client_id_mqqt0
+[2025-10-14 01:14:41] 2025-10-14 01:14:41 | sendrec | response_sent | id= cmd={"client_id":"","id":"device42","execute":"true"} exec=true | client_id=
+[2025-10-14 01:14:41] SENDREC published device/device42/resp
+[2025-10-14 01:14:54] 2025-10-14 01:14:54 | publisher | published | id=device42 cmd=ALARM exec=false | client_id=client_id_mqqt0
+[2025-10-14 01:14:54] PUBLISHED id=device42 client_id=client_id_mqqt0
+[2025-10-14 01:14:54] RECEIVER executing id=device42 cmd=ALARM client_id=client_id_mqqt0
+[2025-10-14 01:14:55] 2025-10-14 01:14:55 | receiver | executed | id=device42 cmd=ALARM exec=true | client_id=client_id_mqqt0
+[2025-10-14 01:15:02] 2025-10-14 01:15:02 | sendrec | response_sent | id= cmd={"client_id":"client_id_mqqt0","command":"ALARM","id":"device42","execute":"true","status":"ok"} exec=true | client_id=
+[2025-10-14 01:15:02] SENDREC published device/device42/resp
+[2025-10-14 01:15:10] 2025-10-14 01:15:10 | sender | sent | id=device48 cmd=ALARM exec=false | client_id=client_id_mqqt0
+[2025-10-14 01:15:14] 2025-10-14 01:15:14 | sender | sent | id=device48 cmd=ALARM exec=false | client_id=client_id_mqqt01
+[2025-10-14 01:15:23] 2025-10-14 01:15:23 | sendrec | response_sent | id= cmd={"client_id":"client_id_mqqt0","command":"ALARM","id":"device42","execute":"true","status":"ok"} exec=true | client_id=
+[2025-10-14 01:15:23] SENDREC published device/device42/resp
+[2025-10-14 01:15:31] 2025-10-14 01:15:31 | publisher | published | id=device48 cmd=ALARM exec=false | client_id=client_id_mqqt0
+[2025-10-14 01:15:31] PUBLISHED id=device48 client_id=client_id_mqqt0
+[2025-10-14 01:15:31] RECEIVER executing id=device48 cmd=ALARM client_id=client_id_mqqt0
+[2025-10-14 01:15:31] 2025-10-14 01:15:31 | receiver | executed | id=device48 cmd=ALARM exec=true | client_id=client_id_mqqt0
+[2025-10-14 01:15:44] 2025-10-14 01:15:44 | sendrec | response_sent | id= cmd={"client_id":"client_id_mqqt0","command":"ALARM","id":"device42","execute":"true","status":"ok"} exec=true | client_id=
+[2025-10-14 01:15:52] 2025-10-14 01:15:52 | publisher | published | id=device48 cmd=ALARM exec=false | client_id=client_id_mqqt01
+[2025-10-14 01:15:52] PUBLISHED id=device48 client_id=client_id_mqqt01
+[2025-10-14 01:15:52] SENDREC published device/device48/resp
+[2025-10-14 01:15:52] RECEIVER executing id=device48 cmd=ALARM client_id=client_id_mqqt01
+[2025-10-14 01:15:53] 2025-10-14 01:15:53 | receiver | executed | id=device48 cmd=ALARM exec=true | client_id=client_id_mqqt01
+[2025-10-14 01:16:13] 2025-10-14 01:16:13 | sendrec | response_sent | id= cmd={"client_id":"client_id_mqqt0","command":"ALARM","id":"device48","execute":"true","status":"ok"} exec=true | client_id=
+[2025-10-14 01:16:14] SENDREC published device/device48/resp
+[2025-10-14 01:16:35] 2025-10-14 01:16:35 | sendrec | response_sent | id= cmd={"client_id":"client_id_mqqt01","command":"ALARM","id":"device48","execute":"true","status":"ok"} exec=true | client_id=
+[2025-10-14 01:48:11] CONF loaded
+[2025-10-14 01:48:19] SENDREC stopped
+[2025-10-14 01:48:19] RECEIVER stopped
+[2025-10-14 01:48:19] PUBLISH stopped
+[2025-10-14 01:48:19] Shutting down
+[2025-10-14 01:48:25] CONF loaded
+[2025-10-14 01:48:45] 2025-10-14 01:48:45 | sender | sent | id=device48 cmd=ALARM exec=false | client_id=client_id_mqqt01
+[2025-10-14 01:49:06] 2025-10-14 01:49:06 | publisher | published | id=device48 cmd=ALARM exec=false | client_id=client_id_mqqt01
+[2025-10-14 01:49:06] PUBLISHED id=device48 client_id=client_id_mqqt01
+[2025-10-14 01:49:06] RECEIVER executing id=device48 cmd=ALARM client_id=client_id_mqqt01
+[2025-10-14 01:49:06] 2025-10-14 01:49:06 | receiver | executed | id=device48 cmd=ALARM exec=true | client_id=client_id_mqqt01
+[2025-10-14 01:49:11] 2025-10-14 01:49:11 | sender | sent | id=device48 cmd=ALARM exec=false | client_id=client_id_mqqt01
+[2025-10-14 01:49:16] 2025-10-14 01:49:16 | receiver_manual | manual_response | id=device48 cmd= exec=true | client_id=
+[2025-10-14 01:49:16] SENDREC published device/device48/resp
+[2025-10-14 01:49:32] 2025-10-14 01:49:32 | publisher | published | id=device48 cmd=ALARM exec=false | client_id=client_id_mqqt01
+[2025-10-14 01:49:32] PUBLISHED id=device48 client_id=client_id_mqqt01
+[2025-10-14 01:49:32] RECEIVER executing id=device48 cmd=ALARM client_id=client_id_mqqt01
+[2025-10-14 01:49:32] 2025-10-14 01:49:32 | receiver | executed | id=device48 cmd=ALARM exec=true | client_id=client_id_mqqt01
+[2025-10-14 01:49:37] 2025-10-14 01:49:37 | sendrec | response_sent | id= cmd={"client_id":"","id":"device48","execute":"true"} exec=true | client_id=
+[2025-10-14 01:49:37] SENDREC published device/device48/resp
+[2025-10-14 01:49:58] 2025-10-14 01:49:58 | sendrec | response_sent | id= cmd={"client_id":"client_id_mqqt01","command":"ALARM","id":"device48","execute":"true","status":"ok"} exec=true | client_id=
+[2025-10-14 01:49:58] SENDREC published device/device48/resp
+[2025-10-14 01:50:19] 2025-10-14 01:50:19 | sendrec | response_sent | id= cmd={"client_id":"client_id_mqqt01","command":"ALARM","id":"device48","execute":"true","status":"ok"} exec=true | client_id=
+[2025-10-14 01:51:28] 2025-10-14 01:51:28 | receiver_manual | manual_response | id=device48 cmd= exec=true | client_id=
+[2025-10-14 01:51:28] SENDREC published device/device48/resp
+[2025-10-14 01:51:36] 2025-10-14 01:51:36 | receiver_manual | manual_response | id=device48 cmd= exec=false | client_id=
+[2025-10-14 01:51:49] 2025-10-14 01:51:49 | sendrec | response_sent | id= cmd={"client_id":"","id":"device48","execute":"true"} exec=true | client_id=
+[2025-10-14 01:51:49] SENDREC published device/device48/resp
+[2025-10-14 01:52:09] 2025-10-14 01:52:09 | sender | sent | id=device49 cmd=ALARM exec=false | client_id=client_id_mqqt01
+[2025-10-14 01:52:10] 2025-10-14 01:52:10 | sendrec | response_sent | id= cmd={"client_id":"","id":"device48","execute":"false"} exec=true | client_id=
+[2025-10-14 01:52:30] 2025-10-14 01:52:30 | publisher | published | id=device49 cmd=ALARM exec=false | client_id=client_id_mqqt01
+[2025-10-14 01:52:30] PUBLISHED id=device49 client_id=client_id_mqqt01
+[2025-10-14 01:52:30] RECEIVER executing id=device49 cmd=ALARM client_id=client_id_mqqt01
+[2025-10-14 01:52:31] 2025-10-14 01:52:31 | receiver | executed | id=device49 cmd=ALARM exec=true | client_id=client_id_mqqt01
+[2025-10-14 01:52:47] 2025-10-14 01:52:47 | sender | sent | id=device49 cmd=ALARM exec=false | client_id=client_id_mqqt01
+[2025-10-14 01:52:52] SENDREC published device/device49/resp
+[2025-10-14 01:53:08] 2025-10-14 01:53:08 | publisher | published | id=device49 cmd=ALARM exec=false | client_id=client_id_mqqt01
+[2025-10-14 01:53:08] PUBLISHED id=device49 client_id=client_id_mqqt01
+[2025-10-14 01:53:08] RECEIVER executing id=device49 cmd=ALARM client_id=client_id_mqqt01
+[2025-10-14 01:53:08] 2025-10-14 01:53:08 | receiver | executed | id=device49 cmd=ALARM exec=true | client_id=client_id_mqqt01
+[2025-10-14 01:53:13] 2025-10-14 01:53:13 | sendrec | response_sent | id= cmd={"client_id":"client_id_mqqt01","command":"ALARM","id":"device49","execute":"true","status":"ok"} exec=true | client_id=
+[2025-10-14 01:53:29] SENDREC published device/device49/resp
+[2025-10-14 01:53:37] 2025-10-14 01:53:37 | sender | sent | id=device55 cmd=ALARM exec=false | client_id=client_id_mqqt01
+[2025-10-14 01:53:51] 2025-10-14 01:53:51 | sendrec | response_sent | id= cmd={"client_id":"client_id_mqqt01","command":"ALARM","id":"device49","execute":"true","status":"ok"} exec=true | client_id=
+[2025-10-14 01:53:58] 2025-10-14 01:53:58 | publisher | published | id=device55 cmd=ALARM exec=false | client_id=client_id_mqqt01
+[2025-10-14 01:53:58] PUBLISHED id=device55 client_id=client_id_mqqt01
+[2025-10-14 01:53:58] RECEIVER executing id=device55 cmd=ALARM client_id=client_id_mqqt01
+[2025-10-14 01:53:58] 2025-10-14 01:53:58 | receiver | executed | id=device55 cmd=ALARM exec=true | client_id=client_id_mqqt01
+[2025-10-14 01:54:20] SENDREC published device/device55/resp
+[2025-10-14 01:54:41] 2025-10-14 01:54:41 | sendrec | response_sent | id= cmd={"client_id":"client_id_mqqt01","command":"ALARM","id":"device55","execute":"true","status":"ok"} exec=true | client_id=
+[2025-10-27 22:07:14] CONF loaded
+[2025-10-27 22:07:29] 2025-10-27 22:07:29 | sender | sent | id=device42 cmd=ALARM exec=false | client_id=client_id_mqqt0
+[2025-10-27 22:07:37] 2025-10-27 22:07:37 | sender | sent | id=device42 cmd=ALARM exec=false | client_id=client_id_mqqt0
+[2025-10-27 22:07:38] 2025-10-27 22:07:38 | sender | sent | id=device42 cmd=ALARM exec=false | client_id=client_id_mqqt0
+[2025-10-27 22:07:50] 2025-10-27 22:07:50 | publisher | published | id=device42 cmd=ALARM exec=false | client_id=client_id_mqqt0
+[2025-10-27 22:07:50] PUBLISHED id=device42 client_id=client_id_mqqt0
+[2025-10-27 22:07:50] RECEIVER executing id=device42 cmd=ALARM client_id=client_id_mqqt0
+[2025-10-27 22:07:50] 2025-10-27 22:07:50 | receiver | executed | id=device42 cmd=ALARM exec=true | client_id=client_id_mqqt0
+[2025-10-27 22:07:56] 2025-10-27 22:07:56 | sender | sent | id=device43 cmd=ALARM exec=false | client_id=client_id_mqqt0
+[2025-10-27 22:08:03] 2025-10-27 22:08:03 | receiver_manual | manual_response | id=device42 cmd= exec=true | client_id=
+[2025-10-27 22:08:03] SENDREC published device/device42/resp
+[2025-10-27 22:08:11] 2025-10-27 22:08:11 | publisher | published | id=device42 cmd=ALARM exec=false | client_id=client_id_mqqt0
+[2025-10-27 22:08:11] PUBLISHED id=device42 client_id=client_id_mqqt0
+[2025-10-27 22:08:11] RECEIVER executing id=device42 cmd=ALARM client_id=client_id_mqqt0
+[2025-10-27 22:08:12] 2025-10-27 22:08:12 | receiver | executed | id=device42 cmd=ALARM exec=true | client_id=client_id_mqqt0
+[2025-10-27 22:08:16] 2025-10-27 22:08:16 | sender | sent | id=device43 cmd=ALARM exec=false | client_id=client_id_mqqt1
+[2025-10-27 22:08:24] 2025-10-27 22:08:24 | sendrec | response_sent | id= cmd={"client_id":"","id":"device42","execute":"true"} exec=true | client_id=
+[2025-10-27 22:08:24] SENDREC published device/device42/resp
+[2025-10-27 22:08:32] 2025-10-27 22:08:32 | publisher | published | id=device42 cmd=ALARM exec=false | client_id=client_id_mqqt0
+[2025-10-27 22:08:32] PUBLISHED id=device42 client_id=client_id_mqqt0
+[2025-10-27 22:08:33] RECEIVER executing id=device42 cmd=ALARM client_id=client_id_mqqt0
+[2025-10-27 22:08:33] 2025-10-27 22:08:33 | receiver | executed | id=device42 cmd=ALARM exec=true | client_id=client_id_mqqt0
+[2025-10-27 22:08:40] 2025-10-27 22:08:40 | sender | sent | id=device43 cmd=ALARM exec=false | client_id=client_id_mqqt1
+[2025-10-27 22:08:45] 2025-10-27 22:08:45 | sendrec | response_sent | id= cmd={"client_id":"client_id_mqqt0","command":"ALARM","id":"device42","execute":"true","status":"ok"} exec=true | client_id=
+[2025-10-27 22:08:45] SENDREC published device/device42/resp
+[2025-10-27 22:08:45] 2025-10-27 22:08:45 | sender | sent | id=device43 cmd=ALARM exec=false | client_id=client_id_mqqt2
+[2025-10-27 22:08:53] 2025-10-27 22:08:53 | publisher | published | id=device43 cmd=ALARM exec=false | client_id=client_id_mqqt0
+[2025-10-27 22:08:53] PUBLISHED id=device43 client_id=client_id_mqqt0
+[2025-10-27 22:08:54] RECEIVER executing id=device43 cmd=ALARM client_id=client_id_mqqt0
+[2025-10-27 22:08:55] 2025-10-27 22:08:55 | receiver | executed | id=device43 cmd=ALARM exec=true | client_id=client_id_mqqt0
+[2025-10-27 22:09:06] 2025-10-27 22:09:06 | sender | sent | id=device43 cmd=ALARM exec=false | client_id=client_id_mqqt1
+[2025-10-27 22:09:06] 2025-10-27 22:09:06 | sendrec | response_sent | id= cmd={"client_id":"client_id_mqqt0","command":"ALARM","id":"device42","execute":"true","status":"ok"} exec=true | client_id=
+[2025-10-27 22:09:06] SENDREC published device/device42/resp
+[2025-10-27 22:09:09] 2025-10-27 22:09:09 | sender | sent | id=device88 cmd=ALARM exec=false | client_id=client_id_mqqt1
+[2025-10-27 22:09:14] 2025-10-27 22:09:14 | publisher | published | id=device43 cmd=ALARM exec=false | client_id=client_id_mqqt1
+[2025-10-27 22:09:14] PUBLISHED id=device43 client_id=client_id_mqqt1
+[2025-10-27 22:09:16] RECEIVER executing id=device43 cmd=ALARM client_id=client_id_mqqt1
+[2025-10-27 22:09:16] 2025-10-27 22:09:16 | receiver | executed | id=device43 cmd=ALARM exec=true | client_id=client_id_mqqt1
+[2025-10-27 22:09:27] 2025-10-27 22:09:27 | sendrec | response_sent | id= cmd={"client_id":"client_id_mqqt0","command":"ALARM","id":"device42","execute":"true","status":"ok"} exec=true | client_id=
+[2025-10-27 22:09:27] SENDREC published device/device43/resp
+[2025-10-27 22:09:27] 2025-10-27 22:09:27 | receiver_manual | manual_response | id=device43 cmd= exec=true | client_id=
+[2025-10-27 22:09:29] 2025-10-27 22:09:29 | receiver_manual | manual_response | id=device43 cmd= exec=false | client_id=
+[2025-10-27 22:09:32] 2025-10-27 22:09:32 | receiver_manual | manual_response | id=device43 cmd= exec=true | client_id=
+[2025-10-27 22:09:35] 2025-10-27 22:09:35 | publisher | published | id=device43 cmd=ALARM exec=false | client_id=client_id_mqqt1
+[2025-10-27 22:09:35] PUBLISHED id=device43 client_id=client_id_mqqt1
+[2025-10-27 22:09:37] RECEIVER executing id=device43 cmd=ALARM client_id=client_id_mqqt1
+[2025-10-27 22:09:37] 2025-10-27 22:09:37 | receiver | executed | id=device43 cmd=ALARM exec=true | client_id=client_id_mqqt1
+[2025-10-27 22:09:48] 2025-10-27 22:09:48 | sender | sent | id=device88 cmd=ALARM exec=false | client_id=client_id_mqqt11
+[2025-10-27 22:09:48] 2025-10-27 22:09:48 | sendrec | response_sent | id= cmd={"client_id":"client_id_mqqt0","command":"ALARM","id":"device43","execute":"true","status":"ok"} exec=true | client_id=
+[2025-10-27 22:09:48] SENDREC published device/device43/resp
+[2025-10-27 22:09:56] 2025-10-27 22:09:56 | publisher | published | id=device43 cmd=ALARM exec=false | client_id=client_id_mqqt2
+[2025-10-27 22:09:56] PUBLISHED id=device43 client_id=client_id_mqqt2
+[2025-10-27 22:09:59] RECEIVER executing id=device43 cmd=ALARM client_id=client_id_mqqt2
+[2025-10-27 22:09:59] 2025-10-27 22:09:59 | receiver | executed | id=device43 cmd=ALARM exec=true | client_id=client_id_mqqt2
+[2025-10-27 22:10:09] 2025-10-27 22:10:09 | sendrec | response_sent | id= cmd={"client_id":"","id":"device43","execute":"true"} exec=true | client_id=
+[2025-10-27 22:10:09] SENDREC published device/device43/resp
+[2025-10-27 22:10:17] 2025-10-27 22:10:17 | publisher | published | id=device43 cmd=ALARM exec=false | client_id=client_id_mqqt1
+[2025-10-27 22:10:17] PUBLISHED id=device43 client_id=client_id_mqqt1
+[2025-10-27 22:10:20] RECEIVER executing id=device43 cmd=ALARM client_id=client_id_mqqt1
+[2025-10-27 22:10:20] 2025-10-27 22:10:20 | receiver | executed | id=device43 cmd=ALARM exec=true | client_id=client_id_mqqt1

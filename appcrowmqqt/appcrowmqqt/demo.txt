@@ -1,0 +1,368 @@
+﻿// app.cpp
+// Compile: g++ -std=c++17 app.cpp -pthread -o app
+// Requires crow_all.h in include path.
+// Minimal MQTT implementation (CONNECT + PUBLISH only, no external libs)
+
+#include "crow_all.h"
+#include <iostream>
+#include <fstream>
+#include <sstream>
+#include <thread>
+#include <mutex>
+#include <map>
+#include <vector>
+#include <string>
+#include <cstring>
+#include <chrono>
+#if defiend  (_WIN32)
+#include <netinet/in.h>
+#include <arpa/inet.h>
+#include <unistd.h>
+#else  
+#include  <WinSock2.h>
+#include  <WS2tcpip.h>
+#include  <Windows.h>
+#endif 
+
+struct Config {
+    std::string broker = "127.0.0.1";
+    int broker_port = 1883;
+    std::string client_id = "eqmx_client";
+    std::string topic_prefix = "device";
+    int web_port = 18084;
+    std::map<std::string, std::string> sender;
+    std::map<std::string, std::string> receiver;
+};
+
+Config config;
+std::mutex log_mutex;
+
+// ----------- Helper: logging ------------------
+void log(const std::string& msg) {
+    std::lock_guard<std::mutex> lk(log_mutex);
+    std::cout << "[" << std::this_thread::get_id() << "] " << msg << std::endl;
+}
+
+// ----------- Load configuration ----------------
+void load_conf(const std::string& path) {
+    std::ifstream f(path);
+    if (!f.is_open()) {
+        std::cerr << "CONF.txt not found.\n";
+        return;
+    }
+    std::string line, section;
+    while (std::getline(f, line)) {
+        if (line.empty() || line[0] == '#') continue;
+        if (line.front() == '[' && line.back() == ']') {
+            section = line.substr(1, line.size() - 2);
+            continue;
+        }
+        size_t eq = line.find('=');
+        if (eq == std::string::npos) continue;
+        std::string key = line.substr(0, eq);
+        std::string val = line.substr(eq + 1);
+        if (section == "conf_glob") {
+            if (key == "broker") config.broker = val;
+            else if (key == "broker_port") config.broker_port = std::stoi(val);
+            else if (key == "client_id") config.client_id = val;
+            else if (key == "topic_prefix") config.topic_prefix = val;
+            else if (key == "web_port") config.web_port = std::stoi(val);
+        }
+        else if (section == "sender") config.sender[key] = val;
+        else if (section == "receiver") config.receiver[key] = val;
+    }
+    f.close();
+}
+
+// ----------- Minimal MQTT PUBLISH (no external lib) -----------------
+bool mqtt_publish_raw(const std::string& topic, const std::string& message) {
+    int sock = socket(AF_INET, SOCK_STREAM, 0);
+    if (sock < 0) {
+        log("Socket creation failed.");
+        return false;
+    }
+
+    sockaddr_in server{};
+    server.sin_family = AF_INET;
+    server.sin_port = htons(config.broker_port);
+    if (inet_pton(AF_INET, config.broker.c_str(), &server.sin_addr) <= 0) {
+        log("Invalid broker address.");
+        closesocket(sock);
+        return false;
+    }
+
+    if (connect(sock, (struct sockaddr*)&server, sizeof(server)) < 0) {
+        log("Connection failed to broker.");
+        closesocket(sock);
+        return false;
+    }
+
+    // Build MQTT CONNECT packet
+    std::string protocol = "\x00\x04MQTT\x04\x02\x00\x3C";
+    std::string payload = std::string("\x00", 1) + std::string(1, (char)config.client_id.size()) + config.client_id;
+    unsigned char remaining_length = protocol.size() + payload.size();
+    std::string packet;
+    packet.push_back(0x10); // CONNECT
+    packet.push_back(remaining_length);
+    packet += protocol;
+    packet += payload;
+    send(sock, packet.data(), packet.size(), 0);
+
+    // Wait for CONNACK (2 bytes)
+    unsigned char buf[4];
+    recv(sock, (char  *) buf, sizeof(buf), 0);
+
+    // Build PUBLISH
+    std::string topic_field;
+    topic_field.push_back(0);
+    topic_field.push_back((char)topic.size());
+    topic_field += topic;
+    std::string msg = topic_field + message;
+    unsigned char rem_len = msg.size();
+    std::string pub;
+    pub.push_back(0x30);
+    pub.push_back(rem_len);
+    pub += msg;
+    send(sock, pub.data(), pub.size(), 0);
+
+    closesocket(sock);
+    log("MQTT publish: " + topic + " -> " + message);
+    return true;
+}
+
+// ----------- Parse raw data string ---------------
+std::map<std::string, std::string> parse_raw(const std::string& data) {
+    std::map<std::string, std::string> result;
+    std::istringstream ss(data);
+    std::string kv;
+    while (ss >> kv) {
+        size_t eq = kv.find('=');
+        if (eq != std::string::npos) {
+            result[kv.substr(0, eq)] = kv.substr(eq + 1);
+        }
+    }
+    return result;
+}
+
+// ----------- Start Crow Web Server ---------------
+void start_web() {
+    crow::SimpleApp app;
+
+    CROW_ROUTE(app, "/")([]() {
+        return crow::response(200, "<h3>EQMx Crow Web App Running</h3>");
+        });
+
+    CROW_ROUTE(app, "/api/send").methods("POST"_method)
+        ([](const crow::request& req) {
+        auto body = req.body;
+        if (body.empty()) return crow::response(400, "Empty body");
+        auto fields = parse_raw(body);
+
+        std::string id = fields["IDCodeAppariel"];
+        std::string client = fields["IDClient"];
+        std::string cmd = fields["arg"];
+        std::string partition = fields["IDPARTITION"];
+
+        std::ostringstream msg;
+        msg << "{id:" << id << ",client:" << client
+            << ",cmd:" << cmd << ",partition:" << partition << "}";
+
+        std::string topic = config.topic_prefix + "/" + id;
+        mqtt_publish_raw(topic, msg.str());
+        return crow::response(200, "Sent to " + topic);
+            });
+
+    log("Web server running on port " + std::to_string(config.web_port));
+    app.port(config.web_port).multithreaded().run();
+}
+
+// ----------- Main -----------------
+int main() {
+    load_conf("CONF.txt");
+    log("Broker: " + config.broker + ":" + std::to_string(config.broker_port));
+    log("Client ID: " + config.client_id);
+
+    std::thread web_thread(start_web);
+    web_thread.join();
+    return 0;
+}
+
+
+
+
+/****
+
+// eqmx_server.cpp
+// Build: g++ -std=c++17 eqmx_server.cpp -pthread -o eqmx_server
+// Run:   sudo ./eqmx_server
+// Open:  http://localhost:8080
+//
+// Requires: crow_all.h in include path (https://github.com/ipkn/crow/releases)
+
+#include "crow_all.h"
+#include <iostream>
+#include <thread>
+#include <mutex>
+#include <deque>
+#include <vector>
+#include <sstream>
+#include <cstring>
+#include  <fstream>
+#if defined (_WIN32)
+#include <WinSock2.h>
+#include  <WS2tcpip.h>
+#include  <Windows.h>
+#else  
+#include <unistd.h>
+#include <arpa/inet.h>
+#endif 
+std::mutex msg_mutex;
+std::deque<std::string> messages;
+std::vector<int> clients;
+
+// EQMX-like server port (MQTT default)
+constexpr int EQMX_PORT = 1883;
+constexpr int MAX_CLIENTS = 10;
+
+// --- Raw socket server thread ---
+void socket_server_thread()
+{
+    int server_fd = socket(AF_INET, SOCK_STREAM, 0);
+    if (server_fd < 0) {
+        perror("socket failed");
+        return;
+    }
+
+    sockaddr_in addr{};
+    addr.sin_family = AF_INET;
+    addr.sin_addr.s_addr = INADDR_ANY;
+    addr.sin_port = htons(EQMX_PORT);
+
+    int opt = 1;
+    setsockopt(server_fd, SOL_SOCKET, SO_REUSEADDR,(const char *) & opt, sizeof(opt));
+
+    if (bind(server_fd, (struct sockaddr*)&addr, sizeof(addr)) < 0) {
+        perror("bind failed (try sudo)");
+        closesocket(server_fd);
+        return;
+    }
+
+    listen(server_fd, MAX_CLIENTS);
+    std::cout << "📡 EQMX Socket server listening on port " << EQMX_PORT << "...\n";
+
+    fd_set readfds;
+    char buffer[1024];
+
+    while (true) {
+        FD_ZERO(&readfds);
+        FD_SET(server_fd, &readfds);
+        int max_sd = server_fd;
+
+        for (int sd : clients) {
+            FD_SET(sd, &readfds);
+            if (sd > max_sd)
+                max_sd = sd;
+        }
+
+        int activity = select(max_sd + 1, &readfds, nullptr, nullptr, nullptr);
+        if (activity < 0) continue;
+
+        // New connection
+        if (FD_ISSET(server_fd, &readfds)) {
+            int new_socket = accept(server_fd, nullptr, nullptr);
+            if (new_socket >= 0) {
+                clients.push_back(new_socket);
+                std::lock_guard<std::mutex> lock(msg_mutex);
+                messages.push_front("[SERVER] New EQMX client connected.");
+            }
+        }
+
+        // Existing clients
+        for (auto it = clients.begin(); it != clients.end();) {
+            int sd = *it;
+            if (FD_ISSET(sd, &readfds)) {
+                memset(buffer, 0, sizeof(buffer));
+                int valread = recv(sd, buffer, sizeof(buffer) - 1,0);
+                if (valread <= 0) {
+                    closesocket(sd);
+                    it = clients.erase(it);
+                    continue;
+                }
+                else {
+                    std::string msg(buffer);
+                    std::lock_guard<std::mutex> lock(msg_mutex);
+                    messages.push_front("[RECEIVED] " + msg);
+                    std::cout << "[EQMX RECEIVED] " << msg << std::endl;
+                }
+            }
+            ++it;
+        }
+    }
+}
+
+// --- Send data to all connected clients ---
+void socket_send_to_all(const std::string& msg)
+{
+    for (int sd : clients) {
+        send(sd, msg.c_str(), msg.size(), 0);
+    }
+}
+
+// --- Main ---
+int main()
+{
+    // Start EQMX socket server in background
+    std::thread(socket_server_thread).detach();
+
+    crow::SimpleApp app;
+    crow::mustache::set_base("./templates");
+    // Dashboard route
+    CROW_ROUTE(app, "/")([] {
+       // auto page = crow::mustache::load("homepage.html");
+       // return page.render();
+        std::ifstream t("homepage.html");
+        std::stringstream buffer;
+        buffer << t.rdbuf();
+        return buffer.str();
+        });
+
+    // Message fetch route
+    CROW_ROUTE(app, "/messages")([] {
+        crow::json::wvalue out;
+        std::lock_guard<std::mutex> lock(msg_mutex);
+        out = crow::json::wvalue::list(messages.begin(), messages.end());
+        return out;
+        });
+
+    // Send route
+    CROW_ROUTE(app, "/send").methods("POST"_method)
+        ([](const crow::request& req) {
+        auto fields = crow::json::load(req.body);
+        if (!fields)
+            return crow::response(400, "Invalid JSON");
+
+        std::string id = fields["IDCodeAppariel"].s();
+        std::string client = fields["IDClient"].s();
+        std::string cmd = fields["arg"].s();
+        std::string partition = fields["IDPARTITION"].s();
+
+        std::ostringstream payload;
+        payload << "{"
+            << "\"Device\":\"" << id << "\","
+            << "\"Client\":\"" << client << "\","
+            << "\"Command\":\"" << cmd << "\","
+            << "\"Partition\":\"" << partition << "\"}";
+
+        socket_send_to_all(payload.str());
+
+        {
+            std::lock_guard<std::mutex> lock(msg_mutex);
+            messages.push_front("[SENT] " + payload.str());
+        }
+
+        std::cout << "[EQMX SENT] " << payload.str() << std::endl;
+        return crow::response(200, "Message Sent");
+            });
+
+    app.port(18087).multithreaded().run();
+}

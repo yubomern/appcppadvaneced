@@ -1,0 +1,18 @@
+[#sender]
+username = testsender
+login = sender12
+
+[#reciver]
+username = testreciever
+login = testreciver12
+
+[auth]
+username = admin
+password = secret123
+[server]
+port = 18080
+[#conf_glob]
+host = 127.0.0.1
+port = 1883
+web_port = 18085
+cmd_port = 5555

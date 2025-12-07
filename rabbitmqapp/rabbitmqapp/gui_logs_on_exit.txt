@@ -1,0 +1,65 @@
+[01:05:44.199] UI ready.
+[01:05:45.930] Server started
+[01:05:45.931] Server thread starting...
+[01:05:45.935] ✅ Listening on 127.0.0.1:5000
+[01:05:47.575] Clients started
+[01:05:47.577] Client[1] starting
+[01:05:47.577] Client[2] starting
+[01:05:47.579] Client[2] connected
+[01:05:47.580] Client[1] connected
+[01:05:47.581] Client handler started for 127.0.0.1:51494
+[01:05:47.582] Client handler started for 127.0.0.1:51493
+[01:05:47.582] Received 29 bytes from 127.0.0.1
+[01:05:47.582] Received 29 bytes from 127.0.0.1
+[01:05:48.787] Received 29 bytes from 127.0.0.1
+[01:05:48.787] Received 29 bytes from 127.0.0.1
+[01:05:48.991] Workers started
+[01:05:48.993] Worker 2 started
+[01:05:48.993] Worker 1 started
+[01:05:48.995] Worker 2 wrote from 127.0.0.1
+[01:05:48.995] Worker 1 wrote from 127.0.0.1
+[01:05:48.995] Worker 1 wrote from 127.0.0.1
+[01:05:48.995] Worker 2 wrote from 127.0.0.1
+[01:05:50.000] Received 29 bytes from 127.0.0.1
+[01:05:50.001] Received 29 bytes from 127.0.0.1
+[01:05:50.001] Worker 1 wrote from 127.0.0.1
+[01:05:50.003] Worker 2 wrote from 127.0.0.1
+[01:05:51.215] Received 29 bytes from 127.0.0.1
+[01:05:51.215] Received 29 bytes from 127.0.0.1
+[01:05:51.215] Worker 2 wrote from 127.0.0.1
+[01:05:51.215] Worker 1 wrote from 127.0.0.1
+[01:05:52.424] Received 29 bytes from 127.0.0.1
+[01:05:52.424] Received 29 bytes from 127.0.0.1
+[01:05:52.425] Worker 2 wrote from 127.0.0.1
+[01:05:52.425] Worker 1 wrote from 127.0.0.1
+[01:05:53.636] Received 29 bytes from 127.0.0.1
+[01:05:53.636] Received 29 bytes from 127.0.0.1
+[01:05:53.636] Worker 1 wrote from 127.0.0.1
+[01:05:53.636] Worker 2 wrote from 127.0.0.1
+[01:05:54.850] Received 29 bytes from 127.0.0.1
+[01:05:54.850] Worker 2 wrote from 127.0.0.1
+[01:05:54.850] Received 29 bytes from 127.0.0.1
+[01:05:54.851] Worker 1 wrote from 127.0.0.1
+[01:05:56.065] Received 29 bytes from 127.0.0.1
+[01:05:56.065] Received 29 bytes from 127.0.0.1
+[01:05:56.066] Worker 1 wrote from 127.0.0.1
+[01:05:56.066] Worker 2 wrote from 127.0.0.1
+[01:05:57.279] Received 29 bytes from 127.0.0.1
+[01:05:57.279] Received 29 bytes from 127.0.0.1
+[01:05:57.279] Worker 1 wrote from 127.0.0.1
+[01:05:57.282] Worker 2 wrote from 127.0.0.1
+[01:05:58.485] Received 30 bytes from 127.0.0.1
+[01:05:58.485] Received 30 bytes from 127.0.0.1
+[01:05:58.485] Worker 1 wrote from 127.0.0.1
+[01:05:58.488] Worker 2 wrote from 127.0.0.1
+[01:05:59.699] Received 30 bytes from 127.0.0.1
+[01:05:59.699] Received 30 bytes from 127.0.0.1
+[01:05:59.701] Worker 2 wrote from 127.0.0.1
+[01:05:59.702] Worker 1 wrote from 127.0.0.1
+[01:06:00.636] Server thread exiting...
+[01:06:00.727] Worker 1 exiting
+[01:06:00.728] Worker 2 exiting
+[01:06:00.914] Client[2] exiting
+[01:06:00.914] Client[1] exiting
+[01:06:00.914] Client handler exited for 127.0.0.1
+[01:06:00.914] Client handler exited for 127.0.0.1

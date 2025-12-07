@@ -1,0 +1,84 @@
+﻿  appcrowmqqt.cpp
+  Please define _WIN32_WINNT or _WIN32_WINDOWS appropriately. For example:
+  - add -D_WIN32_WINNT=0x0601 to the compiler command line; or
+  - add _WIN32_WINNT=0x0601 to your project's Preprocessor Definitions.
+  Assuming _WIN32_WINNT=0x0601 (i.e. Windows 7 target).
+C:\Users\hp\Desktop\postgrescpp\appcrowmqqt\appcrowmqqt\Crow\include\crow_all.h(3833,39): warning C4267: 'argument' : conversion de 'size_t' en 'uint32_t', perte possible de données
+C:\Users\hp\Desktop\postgrescpp\appcrowmqqt\appcrowmqqt\Crow\include\crow_all.h(4315,1): warning C4267: 'return' : conversion de 'size_t' en 'int', perte possible de données
+C:\Users\hp\Desktop\postgrescpp\appcrowmqqt\appcrowmqqt\Crow\include\crow_all.h(4828,1): warning C4267: 'initialisation' : conversion de 'size_t' en 'int', perte possible de données
+C:\Users\hp\Desktop\postgrescpp\appcrowmqqt\appcrowmqqt\Crow\include\crow_all.h(4847,1): warning C4267: '=' : conversion de 'size_t' en 'int', perte possible de données
+C:\Users\hp\Desktop\postgrescpp\appcrowmqqt\appcrowmqqt\Crow\include\crow_all.h(4849,1): warning C4267: 'argument' : conversion de 'size_t' en '_Ty', perte possible de données
+          with
+          [
+              _Ty=int
+          ]
+C:\Users\hp\Desktop\postgrescpp\appcrowmqqt\appcrowmqqt\Crow\include\crow_all.h(4950,1): warning C4267: 'argument' : conversion de 'size_t' en 'int', perte possible de données
+C:\Users\hp\Desktop\postgrescpp\appcrowmqqt\appcrowmqqt\Crow\include\crow_all.h(5098,1): warning C4267: 'argument' : conversion de 'size_t' en 'int', perte possible de données
+C:\Users\hp\Desktop\postgrescpp\appcrowmqqt\appcrowmqqt\Crow\include\crow_all.h(5109,1): warning C4267: 'argument' : conversion de 'size_t' en 'int', perte possible de données
+C:\Users\hp\Desktop\postgrescpp\appcrowmqqt\appcrowmqqt\Crow\include\crow_all.h(5127,1): warning C4267: 'argument' : conversion de 'size_t' en 'int', perte possible de données
+C:\Users\hp\Desktop\postgrescpp\appcrowmqqt\appcrowmqqt\Crow\include\crow_all.h(5138,1): warning C4267: 'argument' : conversion de 'size_t' en 'int', perte possible de données
+C:\Users\hp\Desktop\postgrescpp\appcrowmqqt\appcrowmqqt\Crow\include\crow_all.h(6581,32): warning C4244: '=' : conversion de '__int64' en 'unsigned long', perte possible de données
+C:\Users\hp\Desktop\postgrescpp\appcrowmqqt\appcrowmqqt\Crow\include\crow_all.h(6601,32): warning C4244: '=' : conversion de '__int64' en 'unsigned long', perte possible de données
+C:\Users\hp\Desktop\postgrescpp\appcrowmqqt\appcrowmqqt\Crow\include\crow_all.h(10352,1): warning C4267: 'initialisation' : conversion de 'size_t' en 'int', perte possible de données
+C:\Users\hp\Desktop\postgrescpp\appcrowmqqt\appcrowmqqt\Crow\include\crow_all.h(12253,70): warning C4244: 'argument' : conversion de '__int64' en 'unsigned int', perte possible de données
+C:\Users\hp\Desktop\postgrescpp\appcrowmqqt\appcrowmqqt\Crow\include\crow_all.h(12274,70): warning C4244: 'argument' : conversion de '__int64' en 'unsigned int', perte possible de données
+C:\Users\hp\Desktop\postgrescpp\appcrowmqqt\appcrowmqqt\Crow\include\crow_all.h(12295,70): warning C4244: 'argument' : conversion de '__int64' en 'unsigned int', perte possible de données
+C:\Users\hp\Desktop\postgrescpp\appcrowmqqt\appcrowmqqt\Crow\include\crow_all.h(12317,1): warning C4267: 'argument' : conversion de 'size_t' en 'unsigned int', perte possible de données
+C:\Users\hp\Desktop\postgrescpp\appcrowmqqt\appcrowmqqt\Crow\include\crow_all.h(12333,1): warning C4267: 'argument' : conversion de 'size_t' en 'unsigned int', perte possible de données
+C:\Users\hp\Desktop\postgrescpp\appcrowmqqt\appcrowmqqt\Crow\include\crow_all.h(12348,1): warning C4267: 'argument' : conversion de 'size_t' en 'unsigned int', perte possible de données
+C:\Users\hp\Desktop\postgrescpp\appcrowmqqt\appcrowmqqt\Crow\include\crow_all.h(12403,1): warning C4267: '+=' : conversion de 'size_t' en 'unsigned int', perte possible de données
+C:\Users\hp\Desktop\postgrescpp\appcrowmqqt\appcrowmqqt\Crow\include\crow_all.h(12414,1): warning C4267: '+=' : conversion de 'size_t' en 'unsigned int', perte possible de données
+C:\Users\hp\Desktop\postgrescpp\appcrowmqqt\appcrowmqqt\Crow\include\crow_all.h(12668,1): warning C4267: 'argument' : conversion de 'size_t' en 'unsigned int', perte possible de données
+C:\Users\hp\Desktop\postgrescpp\appcrowmqqt\appcrowmqqt\Crow\include\crow_all.h(12668,1): warning C4267: 'argument' : conversion de 'size_t' en 'uint16_t', perte possible de données
+C:\Users\hp\Desktop\postgrescpp\appcrowmqqt\appcrowmqqt\Crow\include\crow_all.h(12674,1): warning C4267: 'argument' : conversion de 'size_t' en 'unsigned int', perte possible de données
+C:\Users\hp\Desktop\postgrescpp\appcrowmqqt\appcrowmqqt\Crow\include\crow_all.h(12735,1): warning C4267: 'argument' : conversion de 'size_t' en 'unsigned int', perte possible de données
+C:\Users\hp\Desktop\postgrescpp\appcrowmqqt\appcrowmqqt\Crow\include\crow_all.h(12880,1): warning C4267: 'initialisation' : conversion de 'size_t' en 'int', perte possible de données
+C:\Users\hp\Desktop\postgrescpp\appcrowmqqt\appcrowmqqt\appcrowmqqt.cpp(143,18): warning C4566: le caractère représenté par le nom de caractère universel '\U0001F4E1' ne peut pas être représenté dans la page de codes actuelle (1252)
+C:\Users\hp\Desktop\postgrescpp\appcrowmqqt\appcrowmqqt\appcrowmqqt.cpp(348,18): warning C4566: le caractère représenté par le nom de caractère universel '\U0001F310' ne peut pas être représenté dans la page de codes actuelle (1252)
+C:\Users\hp\Desktop\postgrescpp\appcrowmqqt\appcrowmqqt\Crow\include\crow_all.h(13881,1): warning C4267: 'argument' : conversion de 'size_t' en 'int', perte possible de données
+C:\Users\hp\Desktop\postgrescpp\appcrowmqqt\appcrowmqqt\Crow\include\crow_all.h(13881): message : pendant la compilation de la fonction membre classe modèle 'void crow::Connection<Adaptor,Handler>::do_read(void)'
+          with
+          [
+              Adaptor=crow::UnixSocketAdaptor,
+              Handler=crow::Crow<>
+          ]
+C:\Users\hp\Desktop\postgrescpp\appcrowmqqt\appcrowmqqt\Crow\include\crow_all.h(13513): message : voir la référence à l'instanciation de la fonction modèle 'void crow::Connection<Adaptor,Handler>::do_read(void)' en cours de compilation
+          with
+          [
+              Adaptor=crow::UnixSocketAdaptor,
+              Handler=crow::Crow<>
+          ]
+C:\Users\hp\Desktop\postgrescpp\appcrowmqqt\appcrowmqqt\Crow\include\crow_all.h(14339): message : voir la référence à l'instanciation classe modèle 'crow::Connection<Adaptor,Handler>' en cours de compilation
+          with
+          [
+              Adaptor=crow::UnixSocketAdaptor,
+              Handler=crow::Crow<>
+          ]
+C:\Users\hp\Desktop\postgrescpp\appcrowmqqt\appcrowmqqt\Crow\include\crow_all.h(14339): message : pendant la compilation de la fonction membre classe modèle 'void crow::Server<crow::Crow<>,crow::UnixSocketAcceptor,crow::UnixSocketAdaptor>::do_accept(void)'
+C:\Users\hp\Desktop\postgrescpp\appcrowmqqt\appcrowmqqt\Crow\include\crow_all.h(14252): message : voir la référence à l'instanciation de la fonction modèle 'void crow::Server<crow::Crow<>,crow::UnixSocketAcceptor,crow::UnixSocketAdaptor>::do_accept(void)' en cours de compilation
+C:\Users\hp\Desktop\postgrescpp\appcrowmqqt\appcrowmqqt\Crow\include\crow_all.h(14954): message : voir la référence à l'instanciation classe modèle 'crow::Server<crow::Crow<>,crow::UnixSocketAcceptor,crow::UnixSocketAdaptor>' en cours de compilation
+C:\Users\hp\Desktop\postgrescpp\appcrowmqqt\appcrowmqqt\Crow\include\crow_all.h(14918): message : pendant la compilation de la fonction membre classe modèle 'void crow::Crow<>::run(void)'
+C:\Users\hp\Desktop\postgrescpp\appcrowmqqt\appcrowmqqt\appcrowmqqt.cpp(349): message : voir la référence à l'instanciation de la fonction modèle 'void crow::Crow<>::run(void)' en cours de compilation
+C:\Users\hp\Desktop\postgrescpp\appcrowmqqt\appcrowmqqt\appcrowmqqt.cpp(247): message : voir la référence à l'instanciation classe modèle 'crow::Crow<>' en cours de compilation
+C:\Users\hp\Desktop\postgrescpp\appcrowmqqt\appcrowmqqt\Crow\include\crow_all.h(9109,1): warning C4267: 'initialisation' : conversion de 'size_t' en 'int', perte possible de données
+C:\Users\hp\Desktop\postgrescpp\appcrowmqqt\appcrowmqqt\Crow\include\crow_all.h(9094): message : pendant la compilation de la fonction membre classe modèle 'bool crow::HTTPParser<crow::Connection<Adaptor,Handler>>::feed(const char *,int)'
+          with
+          [
+              Adaptor=crow::UnixSocketAdaptor,
+              Handler=crow::Crow<>
+          ]
+C:\Users\hp\Desktop\postgrescpp\appcrowmqqt\appcrowmqqt\Crow\include\crow_all.h(13889): message : voir la référence à l'instanciation de la fonction modèle 'bool crow::HTTPParser<crow::Connection<Adaptor,Handler>>::feed(const char *,int)' en cours de compilation
+          with
+          [
+              Adaptor=crow::UnixSocketAdaptor,
+              Handler=crow::Crow<>
+          ]
+C:\Users\hp\Desktop\postgrescpp\appcrowmqqt\appcrowmqqt\Crow\include\crow_all.h(14007): message : voir la référence à l'instanciation classe modèle 'crow::HTTPParser<crow::Connection<Adaptor,Handler>>' en cours de compilation
+          with
+          [
+              Adaptor=crow::UnixSocketAdaptor,
+              Handler=crow::Crow<>
+          ]
+  appcrowmqqt.vcxproj -> C:\Users\hp\Desktop\postgrescpp\appcrowmqqt\x64\Debug\appcrowmqqt.exe
+  'pwsh.exe' n'est pas reconnu en tant que commande interne
+  ou externe, un programme exécutable ou un fichier de commandes.

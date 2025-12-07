@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project>
+  <ProjectOutputs>
+    <ProjectOutput>
+      <FullPath>C:\Users\hp\Desktop\postgrescpp\appcrowmqqt\x64\Debug\appcrowmqqt.exe</FullPath>
+    </ProjectOutput>
+  </ProjectOutputs>
+  <ContentFiles>
+    <ContentFile>
+      <FullPath>C:\Users\hp\Desktop\postgrescpp\appcrowmqqt\appcrowmqqt\homedashboard.html</FullPath>
+    </ContentFile>
+    <ContentFile>
+      <FullPath>C:\Users\hp\Desktop\postgrescpp\appcrowmqqt\appcrowmqqt\reciever.html</FullPath>
+    </ContentFile>
+  </ContentFiles>
+  <SatelliteDlls />
+  <NonRecipeFileRefs />
+</Project>

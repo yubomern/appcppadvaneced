@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset='utf-8'>
+    <title>EQMX Chat Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-6">
+    <div class="max-w-2xl mx-auto bg-white shadow-xl rounded-2xl p-6">
+        <h1 class="text-2xl font-bold mb-4 text-center text-blue-700">EQMX Chat Dashboard</h1>
+        <form id="sendForm" class="space-y-3">
+            <input class="border rounded w-full p-2" name="IDCodeAppariel" placeholder="Device ID">
+            <input class="border rounded w-full p-2" name="IDClient" placeholder="Client ID">
+            <input class="border rounded w-full p-2" name="arg" placeholder="Command">
+            <input class="border rounded w-full p-2" name="IDPARTITION" placeholder="Partition">
+            <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 w-full">Send</button>
+        </form>
+
+        <h2 class="text-xl font-semibold mt-6">Messages</h2>
+        <div id="messages" class="mt-3 h-80 overflow-y-auto border rounded p-2 bg-gray-50"></div>
+    </div>
+
+    <script>
+    async function fetchMessages() {
+      const res = await fetch('/messages');
+      const data = await res.json();
+      const msgBox = document.getElementById('messages');
+      msgBox.innerHTML = data.map(m =>
+        `<div class='p-2 border-b text-sm'><span class='font-semibold'>${m}</span></div>`
+      ).join('');
+    }
+    setInterval(fetchMessages, 1000);
+
+    document.getElementById('sendForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      const json = {};
+      formData.forEach((v, k) => json[k] = v);
+      await fetch('/send', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(json)
+      });
+      e.target.reset();
+      fetchMessages();
+    });
+    </script>
+</body>
+</html>

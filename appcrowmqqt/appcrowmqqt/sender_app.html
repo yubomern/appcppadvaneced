@@ -1,0 +1,57 @@
+﻿<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>EQMX Sender</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-6">
+    <div class="w-full max-w-xl bg-white p-6 rounded-2xl shadow">
+        <h1 class="text-2xl font-bold mb-4">EQMX Sender</h1>
+
+        <div class="grid grid-cols-1 gap-3">
+            <input id="username" placeholder="username" class="border p-2 rounded" value="testsender" />
+            <input id="login" placeholder="login" class="border p-2 rounded" value="sender12" />
+            <input id="device" placeholder="IDCodeAppariel" class="border p-2 rounded" />
+            <input id="client" placeholder="IDClient" class="border p-2 rounded" />
+            <input id="partition" placeholder="IDPARTITION" class="border p-2 rounded" />
+            <input id="arg" placeholder="Command (arg)" class="border p-2 rounded" />
+            <button id="sendBtn" class="bg-blue-600 text-white p-2 rounded hover:bg-blue-700">Send to Broker</button>
+        </div>
+
+        <div id="status" class="mt-4 text-sm text-gray-600"></div>
+
+        <script>
+            document.getElementById('sendBtn').addEventListener('click', async () => {
+                const payload = {
+                    username: document.getElementById('username').value,
+                    login: document.getElementById('login').value,
+                    IDCodeAppariel: document.getElementById('device').value,
+                    IDClient: document.getElementById('client').value,
+                    IDPARTITION: document.getElementById('partition').value,
+                    arg: document.getElementById('arg').value
+                };
+
+                const status = document.getElementById('status');
+                status.innerText = "Sending...";
+                try {
+                    const res = await fetch('/send', {
+                        method: 'POST',
+                        body: JSON.stringify(payload),
+                        headers: { 'Content-Type': 'application/json' }
+                    });
+                    const txt = await res.text();
+                    if (res.status === 200) {
+                        status.innerText = 'Sent ✅: ' + txt;
+                    } else {
+                        status.innerText = 'Error: ' + res.status + ' - ' + txt;
+                    }
+                } catch (err) {
+                    status.innerText = 'Network error: ' + err;
+                }
+            });
+        </script>
+    </div>
+</body>
+</html>

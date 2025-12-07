@@ -1,0 +1,6 @@
+﻿  Appvb.cpp
+C:\Users\hp\Desktop\postgrescpp\Appvb\Appvb\Appvb.cpp(278,44): warning C4267: 'argument' : conversion de 'size_t' en 'int', perte possible de données
+C:\Users\hp\Desktop\postgrescpp\Appvb\Appvb\Appvb.cpp(523,10): warning C4834: abandon de la valeur de retour de la fonction avec l’attribut [[nodiscard]]
+  Appvb.vcxproj -> C:\Users\hp\Desktop\postgrescpp\Appvb\x64\Debug\Appvb.exe
+  'pwsh.exe' n'est pas reconnu en tant que commande interne
+  ou externe, un programme exécutable ou un fichier de commandes.

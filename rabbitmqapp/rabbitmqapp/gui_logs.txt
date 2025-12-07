@@ -1,0 +1,26 @@
+[00:51:13.525] UI ready.
+[00:51:16.027] Server started
+[00:51:16.029] Server thread starting...
+[00:51:16.033] ✅ Listening on 127.0.0.1:5000
+[00:51:18.121] Clients started
+[00:51:18.123] Client[2] starting
+[00:51:18.123] Client[1] starting
+[00:51:18.125] Client[2] connected
+[00:51:18.125] Client[1] connected
+[00:51:18.126] Client handler started for 127.0.0.1:59949
+[00:51:18.126] Client handler started for 127.0.0.1:59950
+[00:51:18.126] Received 29 bytes from 127.0.0.1
+[00:51:18.126] Received 29 bytes from 127.0.0.1
+[00:51:19.334] Received 29 bytes from 127.0.0.1
+[00:51:19.334] Received 29 bytes from 127.0.0.1
+[00:51:19.911] Workers started
+[00:51:19.912] Worker 1 started
+[00:51:19.913] Worker 2 started
+[00:51:19.928] Worker 1 wrote from 127.0.0.1
+[00:51:19.928] Worker 2 wrote from 127.0.0.1
+[00:51:19.929] Worker 1 wrote from 127.0.0.1
+[00:51:19.930] Worker 2 wrote from 127.0.0.1
+[00:51:20.546] Received 29 bytes from 127.0.0.1
+[00:51:20.546] Received 29 bytes from 127.0.0.1
+[00:51:20.547] Worker 2 wrote from 127.0.0.1
+[00:51:20.547] Worker 1 wrote from 127.0.0.1

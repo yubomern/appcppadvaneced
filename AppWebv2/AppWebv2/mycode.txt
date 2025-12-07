@@ -1,0 +1,702 @@
+// AppWebv2.cpp : Ce fichier contient la fonction 'main'. L'exécution du programme commence et se termine à cet endroit.
+//
+
+
+#pragma once  
+#if defined  (_WIN32)
+#include <WinSock2.h>
+#include<WS2tcpip.h>
+#include  <Windows.h>
+
+#endif 
+#include <cstring>
+#include <thread>
+#include <chrono>
+#include <condition_variable>
+#include <vector>
+#include <map>
+#include <deque>
+#include  <atomic>
+#include <string>
+#include <iostream>
+#include <sstream>
+#include <fstream>
+#pragma comment(lib, "Ws2_32.lib")
+
+
+
+
+
+
+std::mutex mtx_;
+std::condition_variable cv_;
+std::thread th_;
+std::deque<std::string> g_message_queue;
+std::atomic<int> g_client_count{ 0 };
+constexpr  int MAX_BUFFER = 1024;
+size_t pointer_load = 2028;
+template <typename T>
+std::string type_toStr(T t) {
+    std::stringstream ss_; 
+    ss_ << t;
+    return ss_.str();
+}
+void safe_print(const std::string& msf)
+{
+    std::lock_guard <std::mutex> lk_(mtx_);
+
+    std::cout << msf << std::endl;
+}
+
+void push_meesage( std::string&& msg)
+{
+    {
+        std::lock_guard <std::mutex> lk_(mtx_);
+        g_message_queue.push_back(std::move(msg));
+    }
+    cv_.notify_one();
+}
+
+void client_handle(SOCKET socket_) {
+    g_client_count.fetch_add(1, std::memory_order_relaxed);
+    char  buffer[MAX_BUFFER];
+    while (true) {
+
+        int n = recv(socket_, buffer, sizeof(buffer) - 1, 0);
+        if (n <= 0) break;
+        buffer[n] = '\0';
+        std::string linedata = "from client  : ";
+             linedata .append( std::string(buffer));
+             push_meesage(std::move(linedata));
+
+    }
+    closesocket(socket_);
+    g_client_count.fetch_sub(1, std::memory_order_relaxed);
+    push_meesage(std::move(std::string("client disconnected")));
+}
+
+
+void accept_thread_func(unsigned  short port) {
+    WSAData wsatad; 
+    int f = WSAStartup(MAKEWORD(2, 2), &wsatad);
+    if (f != 0 || f != NO_ERROR) {
+        push_meesage(std::move(std::string("wstartdup error")));
+        return;
+    }
+
+    SOCKET listen_sock = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
+    if (listen_sock == INVALID_SOCKET) {
+
+        push_meesage(std::move(std::string("socket failed() \n")));
+        WSACleanup(); return;
+    }
+    BOOL opt = TRUE;
+    setsockopt(listen_sock, SOL_SOCKET, SO_REUSEADDR, (const char*)&opt, sizeof(opt));
+
+    sockaddr_in in_service{};
+    in_service.sin_addr.s_addr = htonl(INADDR_ANY);
+    in_service.sin_family = AF_INET;
+    in_service.sin_port = htons(port);
+
+
+    if (bind(listen_sock, (sockaddr*)&in_service, sizeof(in_service))==SOCKET_ERROR) {
+
+        push_meesage(std::move(std::string("bind() fialed ")));
+        closesocket(listen_sock);
+        WSACleanup();
+        return;
+    }
+    if (listen(listen_sock, SOMAXCONN) == SOCKET_ERROR) {
+        push_meesage(std::move(std::string("invalid listen")));
+        closesocket(listen_sock);
+        WSACleanup();
+        return;
+    }
+
+    std::string ss = std::string("server listen on port ");
+    ss.append(type_toStr <int>(port));
+    while (true) {
+        SOCKET client = accept(listen_sock, nullptr, nullptr);
+        if (client == SOCKET_ERROR)break;
+        push_meesage(std::move(std::string("new client connected")));
+
+        std::thread(client_handle, client).detach();
+
+    }
+    closesocket(listen_sock);
+    WSACleanup();
+
+
+}
+
+
+
+
+const wchar_t  CLASS_NAME[] = L"application socket";
+
+HWND g_hwnd = nullptr;
+
+LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
+
+    switch (msg) {
+    case WM_CREATE:
+        SetTimer(hwnd, 1, 200, nullptr);
+        return  0;
+    case  WM_TIMER:
+    {
+        std::unique_lock <std::mutex> lk_(mtx_);
+        if (!g_message_queue.empty()) {
+            lk_.unlock();
+            InvalidateRect(hwnd, nullptr, TRUE);
+        }
+    }
+    return  0;
+    case WM_PAINT: {
+        PAINTSTRUCT ps;
+        HDC hdc = BeginPaint(hwnd, &ps);
+        RECT  r;
+        GetClientRect(hwnd, &r);
+        // Draw client count
+        std::wstring clients = L"Clients: " + std::to_wstring(g_client_count.load());
+        DrawTextW(hdc, clients.c_str(), (int)clients.size(), &r, DT_TOP | DT_LEFT);
+
+
+        // Draw messages from queue
+        std::vector<std::string> local_msgs;
+        {
+            std::lock_guard<std::mutex> lk(mtx_);
+            while (!g_message_queue.empty() && local_msgs.size() < 20) {
+                local_msgs.push_back(std::move(g_message_queue.front()));
+                g_message_queue.pop_front();
+            }
+        }
+
+
+        // render lines
+        int y = 24;
+        for (auto& m : local_msgs) {
+            // convert to wstring (simple conversion). For production use proper UTF-8 handling.
+            std::wstring wmsg(m.begin(), m.end());
+            RECT lineR = { r.left + 10, y, r.right - 10, y + 20 };
+            DrawTextW(hdc, wmsg.c_str(), (int)wmsg.size(), &lineR, DT_LEFT | DT_SINGLELINE);
+            y += 18;
+        }
+
+
+        EndPaint(hwnd, &ps);
+        return 0;
+
+    }
+    case WM_DESTROY :
+        PostQuitMessage(0);
+        return 0;
+
+    }
+
+    return DefWindowProc(hwnd, msg, wParam, lParam);
+
+}
+
+int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE, PWSTR, int nCmdShow) {
+    // Start accept thread
+    unsigned short port = 5555;
+    std::thread accept_thread(accept_thread_func, port);
+    accept_thread.detach();
+
+
+    // Register window class
+    WNDCLASS wc = {};
+    wc.lpfnWndProc = WndProc;
+    wc.hInstance = hInstance;
+    wc.lpszClassName = CLASS_NAME;
+
+
+    RegisterClass(&wc);
+
+
+    g_hwnd = CreateWindowEx(0, CLASS_NAME, L"Server GUI (GDI)", WS_OVERLAPPEDWINDOW,
+        CW_USEDEFAULT, CW_USEDEFAULT, 500, 400, nullptr, nullptr, hInstance, nullptr);
+
+
+    if (!g_hwnd) return 0;
+
+
+    ShowWindow(g_hwnd, nCmdShow);
+
+
+    // Message loop: also consume messages using condition_variable if GUI wants to wait
+    MSG msg;
+    while (GetMessage(&msg, nullptr, 0, 0)) {
+        TranslateMessage(&msg);
+        DispatchMessage(&msg);
+
+
+        // Additionally, if queue has items we could Wake GUI; here we just rely on timer and Invalidate
+    }
+
+
+    return 0;
+}
+
+
+void receiver(SOCKET socket_) {
+
+    char buffer[MAX_BUFFER];
+    while (true) {
+        std::lock_guard<std::mutex> lk_(mtx_);
+        int n = recv(socket_, buffer, sizeof(buffer)-1, 0);
+        if (n <= 0)break;
+        buffer[n] = '\0';
+        std::cout << " server  " << buffer << std::endl;
+    }
+}
+
+
+int running(int obj,std::string server  , int port) {
+    WSADATA wsa;
+    WSAStartup(MAKEWORD(2, 2), &wsa);
+
+
+    addrinfo hints = {}, * res = nullptr;
+    hints.ai_family = AF_INET;
+    hints.ai_socktype = SOCK_STREAM;
+
+
+    if (getaddrinfo(server.c_str(),type_toStr<int> (port) .c_str(), &hints, &res) != 0) {
+        std::cerr << "getaddrinfo failed\n";
+        return 1;
+    }
+
+
+    SOCKET s = socket(res->ai_family, res->ai_socktype, res->ai_protocol);
+    if (connect(s, res->ai_addr, (int)res->ai_addrlen) == SOCKET_ERROR) {
+        std::cerr << "connect failed\n";
+        closesocket(s);
+        WSACleanup();
+        return 1;
+    }
+
+
+    std::thread recv_th(receiver, s);
+    recv_th.detach();
+
+
+    std::string line;
+    while (std::getline(std::cin, line)) {
+        if (line == "/quit") break;
+        send(s, line.c_str(), (int)line.size(), 0);
+    }
+
+
+    closesocket(s);
+    WSACleanup();
+    return 0;
+}
+int main()
+{
+    std::cout << "Hello World!\n";
+}
+
+// Exécuter le programme : Ctrl+F5 ou menu Déboguer > Exécuter sans débogage
+// Déboguer le programme : F5 ou menu Déboguer > Démarrer le débogage
+
+// Astuces pour bien démarrer : 
+//   1. Utilisez la fenêtre Explorateur de solutions pour ajouter des fichiers et les gérer.
+//   2. Utilisez la fenêtre Team Explorer pour vous connecter au contrôle de code source.
+//   3. Utilisez la fenêtre Sortie pour voir la sortie de la génération et d'autres messages.
+//   4. Utilisez la fenêtre Liste d'erreurs pour voir les erreurs.
+//   5. Accédez à Projet > Ajouter un nouvel élément pour créer des fichiers de code, ou à Projet > Ajouter un élément existant pour ajouter des fichiers de code existants au projet.
+//   6. Pour rouvrir ce projet plus tard, accédez à Fichier > Ouvrir > Projet et sélectionnez le fichier .sln.
+// ===== multi_funcs_multithread.cpp =====
+// Full, self-contained C++ example that demonstrates how to run multiple functions
+// returning `int` concurrently using std::thread and std::async, collecting results,
+// synchronizing with mutex + condition_variable, and using std::move where helpful.
+//
+// Build (MSVC or g++):
+//  - MSVC: cl /EHsc multi_funcs_multithread.cpp
+//  - g++: g++ -std=c++17 -O2 multi_funcs_multithread.cpp -pthread -o multi
+
+#include <iostream>
+#include <thread>
+#include <future>
+#include <vector>
+#include <chrono>
+#include <mutex>
+#include <condition_variable>
+#include <deque>
+#include <string>
+#include <algorithm>
+#include <map>
+#include  <fstream>
+
+#if defined (_WIN32)
+#include <WinSock2.h>
+#include  <WS2tcpip.h>
+#include  <Windows.h>
+#include <iomanip>
+#pragma comment(lib,"WS2_32.lib")
+#endif
+#define BUFFER_SIZE  8192
+
+enum class Steps {
+    INIT = 1 , LOAD , RECV 
+};
+
+
+
+
+
+
+class RunnigPy {
+
+private  :
+    std::string script_name;
+    const std::string COMMANDE = "python ";
+    char buffer[BUFFER_SIZE];
+
+public :
+
+};
+
+
+std::mutex _tcpmutex;
+std::atomic <int> tcpdata;
+std::string datachanged;
+class TcpServe {
+
+private  :
+    TcpServe(const TcpServe&) = delete;
+    TcpServe& operator = (const TcpServe&) = delete;
+    int m_;
+    static std::mutex _mtc;
+    WSADATA wsdata;
+    std::vector<int> flags_;
+    std::map<std::string, std::string> mapd;
+    TcpServe() = default;
+public :
+    static TcpServe& instance() {
+        std::lock_guard<std::mutex> lk_(_mtc);
+        static TcpServe cfg; return cfg;
+    }
+    TcpServe& initSocket() {
+        int ret = WSAStartup(MAKEWORD(2, 2), &wsdata);
+        if (ret != 0) {
+            flags_.push_back(1);
+            mapd["block"] = "WSASTARTUD FAILED";
+            std::cerr << "WSTASTUP  FAILED" << std::endl;
+            std::cout << "error opended " << std::endl;
+            exit(1);
+
+        }
+        else return *this;
+    }
+    TcpServe& reciveFile(SOCKET clientsocket) {
+        char buffer[BUFFER_SIZE] = { 0 };
+        int byteReCIEVED;
+        std::ofstream of_("logger_client.txt", std::ios::app);
+        while ((byteReCIEVED = recv(clientsocket, buffer, sizeof(buffer), 0)) > 0) {
+
+            of_ << buffer << "  size byte " << byteReCIEVED << "\n";
+            of_.write(buffer, byteReCIEVED);
+        }
+
+        std::cout << "file recieved successfully" << std::endl;
+        of_.close();
+        return  *this;
+    }
+
+};
+std::mutex  TcpServe::_mtc;
+
+class SocketServer {
+
+private : 
+
+    SOCKET socketserver;
+    static std::mutex _mtx_sock;
+    sockaddr_in serveraddr;
+    SocketServer() = default;
+    SocketServer& operator  =(const SocketServer&) = delete;
+    SocketServer(const SocketServer&) = delete;
+    SOCKET _clientsock;
+    ~SocketServer() {
+        closesocket(_clientsock);
+        closesocket(socketserver);
+        WSACleanup();
+    }
+public  :
+    static SocketServer& instance() {
+        std::lock_guard<std::mutex> lk_(_mtx_sock);
+        static SocketServer cgf; 
+        return cgf;
+    }
+    SocketServer& connect() {
+        std::lock_guard<std::mutex> lk_(_mtx_sock);
+        socketserver = socket(AF_INET, SOCK_STREAM, 0);
+        serveraddr.sin_addr.s_addr = htonl(INADDR_ANY);
+        serveraddr.sin_port = htons(8058);
+        serveraddr.sin_family = AF_INET;
+        return  *this;
+    }
+
+    SocketServer& bindandListen() {
+        std::lock_guard<std::mutex> lk_(_mtx_sock);
+        bind(socketserver,(sockaddr *)&serveraddr, sizeof(serveraddr));
+        listen(socketserver, 1);
+        std::cout << "port  listen 8085" << std::endl;
+        std::this_thread::sleep_for(std::chrono::milliseconds(100));
+
+        return *this;
+    }
+    SocketServer& sockacept() {
+        std::lock_guard<std::mutex> lk_(_mtx_sock);
+        _clientsock = accept(socketserver, NULL,NULL);
+        std::cout << "client conn" << std::endl;
+        return *this;
+    }
+
+    inline  SOCKET get_clientsock() const { return _clientsock; }
+    inline SOCKET get_socketserver() const { return socketserver; }
+
+    
+};
+std::mutex SocketServer::_mtx_sock;
+
+// -------------------- Example functions (all return int) --------------------
+int compute_sum(int a, int b) {
+    std::this_thread::sleep_for(std::chrono::milliseconds(200));
+    return a + b;
+}
+
+int heavy_work(int id, int loops) {
+    int acc = 0;
+    for (int i = 0; i < loops; ++i) {
+        acc += (id + 1) * (i + 1);
+        if ((i & 0xFF) == 0) std::this_thread::sleep_for(std::chrono::milliseconds(1));
+    }
+    return acc;
+}
+
+int constant_value() {
+    return 42;
+}
+
+int delayed_multiplier(int x, int delay_ms) {
+    std::this_thread::sleep_for(std::chrono::milliseconds(delay_ms));
+    return x * 2;
+}
+
+// -------------------- Thread-safe queue (producer-consumer) --------------------
+// Stores strings (messages) produced by worker threads and consumed by a logger thread.
+class TSQueue {
+public:
+    void push(std::string msg) {
+        {
+            std::lock_guard<std::mutex> lk(m_);
+            q_.push_back(std::move(msg)); // std::move avoids copying the string
+        }
+        cv_.notify_one();
+    }
+
+    // Blocks until an item is available or shutdown flag is true.
+    bool wait_pop(std::string& out) {
+        std::unique_lock<std::mutex> lk(m_);
+        cv_.wait(lk, [this] { return !q_.empty() || shutdown_; });
+        if (!q_.empty()) {
+            out = std::move(q_.front());
+            q_.pop_front();
+            return true;
+        }
+        return false; // shutdown and empty
+    }
+
+    void shutdown() {
+        {
+            std::lock_guard<std::mutex> lk(m_);
+            shutdown_ = true;
+        }
+        cv_.notify_all();
+    }
+
+private:
+    std::deque<std::string> q_;
+    std::mutex m_;
+    std::condition_variable cv_;
+    bool shutdown_ = false;
+};
+
+std::mutex pymutex;
+std::condition_variable cv_py;
+std::deque<std::string> outputQueue; 
+bool finished_ = true;
+int  _runpy(const std::string &cmd_app)
+{
+
+    FILE* pFile = NULL;
+    pFile = _popen(cmd_app.c_str(), "r");
+    char buffer[BUFFER_SIZE] = { 0 };
+    if (!pFile)return -1;
+    while (fgets(buffer, sizeof(buffer), pFile)) {
+       
+        buffer[strcspn(buffer, "\n")] = '\0';
+        {
+            std::lock_guard <std::mutex> _kl(pymutex);
+            outputQueue.push_back(buffer);
+        }
+        cv_py.notify_one();
+        std::cout << "buffer lance" << buffer << std::endl;
+
+    }
+    _pclose(pFile);
+    {
+        std::lock_guard<std::mutex> lk_(pymutex);
+        finished_ = true;
+    }
+    cv_py.notify_one();
+    return  1;
+
+}
+
+
+// -------------------- Demonstration: run many functions in parallel --------------------
+int main() {
+    std::cout << "Starting multi-function multithread dem";
+
+        // 1) Use std::thread for functions returning int
+        std::vector<std::thread> workers;
+    std::vector<int> results1; // will store results from worker threads
+    std::mutex results_m;
+
+    TSQueue log_queue;
+   // std::thread tg(_runpy, "python gui.py");
+    
+
+    // Logger thread consumes messages and prints them
+    std::thread logger([&log_queue]() {
+        std::string msg;
+        while (log_queue.wait_pop(msg)) {
+            // In real app convert encoding properly if needed
+            std::cout << "[LOG] " << msg << std::endl;
+        }
+        std::cout << "[LOG] Logger exiting (shutdown)" << std::endl;
+        });
+
+    // Launch several std::thread workers
+    for (int i = 0; i < 5; ++i) {
+        workers.emplace_back([i, &results1, &results_m, &log_queue]() {
+            // each thread runs different functions and aggregates result
+            int r1 = compute_sum(i, i * 2);
+            int r2 = heavy_work(i, 1000 + (i * 100));
+            int r3 = delayed_multiplier(i + 10, 50 * (i + 1));
+            int total = r1 + r2 + r3;
+
+            // push a log message using std::move to avoid copying string
+            std::string msg = "worker " + std::to_string(i) + " finished with " + std::to_string(total);
+            log_queue.push(std::move(msg));
+
+            // store result thread-safely
+            {
+                std::lock_guard<std::mutex> lk(results_m);
+                results1.push_back(total);
+            }
+            });
+    }
+
+    // 2) Use std::async (futures) to launch some tasks and get results
+    std::vector<std::future<int>> futures;
+    futures.push_back(std::async(std::launch::async, constant_value));
+    futures.push_back(std::async(std::launch::async, compute_sum, 100, 200));
+    futures.push_back(std::async(std::launch::async, delayed_multiplier, 7, 120));
+    std::future <std::string> _i;
+    futures.emplace_back(std::async(std::launch::async, _runpy, "python gui.py"));
+    futures.emplace_back(std::async(std::launch::async, _runpy, "python gui.py"));
+    // 3) Collect future results while threads run
+    while (true) {
+        std::unique_lock<std::mutex> lk(pymutex);
+        cv_py.wait(lk, [] {return !outputQueue.empty() || finished_; });
+        while (!outputQueue.empty()) {
+            std::string line = std::move(outputQueue.front());
+            outputQueue.pop_back();
+            lk.unlock();
+            std::cout << "python ftp" << std::endl;
+            lk.lock();
+        }if (finished_) break;
+
+    }
+    std::vector<int> results2;
+    for (auto& f : futures) {
+        int v = f.get(); // blocks until ready
+        results2.push_back(v);
+    }
+
+    SocketServer& serversock = SocketServer::instance();
+
+    SOCKET client_ =serversock.connect().bindandListen().sockacept().get_clientsock();
+    TcpServe & tcpserve = TcpServe::instance();
+    tcpserve.initSocket();
+    tcpserve.reciveFile(client_);
+
+
+    // Wait for std::thread workers to finish
+    for (auto& t : workers) t.join();
+
+    // Print aggregated results
+    std::cout << "Results from thread workers (results1):";
+    {
+        std::lock_guard<std::mutex> lk(results_m);
+        for (size_t i = 0; i < results1.size(); ++i)
+            std::cout << "  worker_result[" << i << "] = " << results1[i] << std::endl;
+    }
+
+    std::cout << "Results from futures (results2):";
+    for (size_t i = 0; i < results2.size(); ++i)
+        std::cout << "  future_result[" << i << "] = " << results2[i] << std::endl;
+
+            // 4) Show how to run a pool of functions and collect ints using packaged_task
+            // (small demo for completeness)
+        {
+            using Task = std::packaged_task<int()>;
+            std::vector<Task> tasks;
+            std::vector<std::future<int>> task_futures;
+            for (int i = 0; i < 4; ++i) {
+                // capture by value so each task is independent
+                Task t([i] { return compute_sum(i * 10, i * 20); });
+                task_futures.push_back(t.get_future());
+                tasks.push_back(std::move(t)); // std::move packaged_task into vector
+            }
+            // execute tasks in threads
+            std::vector<std::thread> pool;
+            for (auto& task : tasks) {
+                pool.emplace_back(std::move(task)); // move task into thread and execute
+            }
+            for (auto& th : pool) th.join();
+
+            std::cout << "packaged_task results:";
+            for (auto& fut : task_futures) std::cout << "  " << fut.get() << std::endl;;
+        }
+
+    // Shutdown logger
+    log_queue.shutdown();
+    if (logger.joinable()) logger.join();
+
+    std::cout << "Demo finished." << std::endl;
+    return 0;
+}
+
+/*
+Explanation / Notes:
+- We show three concurrency patterns:
+  1) std::thread with manual join and shared state protected by mutex.
+  2) std::async returning futures (simpler API for fire-and-get results).
+  3) packaged_task moved into threads (illustrates std::move with callable objects).
+
+- TSQueue demonstrates producer-consumer with mutex + condition_variable.
+  The logger thread blocks on wait_pop and prints messages produced by workers.
+
+- std::move is used where moving is cheaper than copying (strings, packaged_task objects).
+
+- All functions return int; we collect those ints in vectors. Use locks to protect shared vectors.
+
+- Build with -pthread on g++ and link normally on MSVC. For large-scale apps consider a proper thread pool
+  (e.g., boost::asio, or a custom pool) and robust shutdown/error handling.
+*/

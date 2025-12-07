@@ -1,0 +1,59 @@
+﻿  AppWebv1.cpp
+  Please define _WIN32_WINNT or _WIN32_WINDOWS appropriately. For example:
+  - add -D_WIN32_WINNT=0x0601 to the compiler command line; or
+  - add _WIN32_WINNT=0x0601 to your project's Preprocessor Definitions.
+  Assuming _WIN32_WINNT=0x0601 (i.e. Windows 7 target).
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\type_traits(1680,67): warning C4244: 'argument' : conversion de 'unsigned __int64' en 'int', perte possible de données
+  (compiler le fichier source 'AppWebv1.cpp')
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\type_traits(1680,67):
+      le contexte d’instanciation du modèle (le plus ancien) est
+          C:\Users\hp\Desktop\postgrescpp\AppWebv1\AppWebv1\AppWebv1.cpp(74,36):
+          voir la référence à l'instanciation de la fonction modèle 'std::future<int> std::async<_Ty&,size_t&>(std::launch,_Fty,size_t &)' en cours de compilation
+          with
+          [
+              _Ty=std::function<int (int)>,
+              _Fty=std::function<int (int)> &
+          ]
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\future(1368,96):
+          voir la référence à l'instanciation classe modèle 'std::_Fake_no_copy_callable_adapter<_Ty &,size_t &>' en cours de compilation
+          with
+          [
+              _Ty=std::function<int (int)>
+          ]
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\future(1341,20):
+          pendant la compilation de la fonction membre classe modèle '_Ret std::_Fake_no_copy_callable_adapter<_Ty &,size_t &>::operator ()(void)'
+          with
+          [
+              _Ret=int,
+              _Ty=std::function<int (int)>
+          ]
+              C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\type_traits(1767,63):
+              voir la première référence à « std::_Fake_no_copy_callable_adapter<_Ty &,size_t &>::operator () »
+          with
+          [
+              _Ty=std::function<int (int)>
+          ]
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\future(1342,16):
+          voir la référence à l'instanciation de la fonction modèle '_Ret std::_Invoke_stored<std::function<int (int)>,unsigned __int64>(std::tuple<std::function<int (int)>,unsigned __int64> &&)' en cours de compilation
+          with
+          [
+              _Ret=int
+          ]
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\future(1315,12):
+          voir la référence à l'instanciation de la fonction modèle '_Ret std::_Invoke_stored_explicit<std::function<int (int)>,unsigned __int64,0,1>(std::tuple<std::function<int (int)>,unsigned __int64> &&,std::integer_sequence<size_t,0,1>)' en cours de compilation
+          with
+          [
+              _Ret=int
+          ]
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\future(1310,17):
+          voir la référence à l'instanciation de la fonction modèle '_Ret std::invoke<std::function<int (int)>,unsigned __int64,>(_Callable &&,_Ty1 &&) noexcept(false)' en cours de compilation
+          with
+          [
+              _Ret=int,
+              _Callable=std::function<int (int)>,
+              _Ty1=unsigned __int64
+          ]
+  
+  AppWebv1.vcxproj -> C:\Users\hp\Desktop\postgrescpp\AppWebv1\x64\Debug\AppWebv1.exe
+  'pwsh.exe' n'est pas reconnu en tant que commande interne
+  ou externe, un programme exécutable ou un fichier de commandes.

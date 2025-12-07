@@ -1,0 +1,58 @@
+// ConsoleApplication1.cpp : Ce fichier contient la fonction 'main'. L'exécution du programme commence et se termine à cet endroit.
+//
+
+#include <iostream>
+#include <pqxx/pqxx>
+
+int main()
+{
+    try {
+        pqxx::connection conn("dbname=appcpp user=postgres password=1234 host=localhost port=5432");
+        if (conn.is_open()) {
+            std::cout << "Connected to: " << conn.dbname() << std::endl;
+        }
+        pqxx::work txn(conn);
+
+       /* pqxx::work txn(conn);
+        pqxx::result r = txn.exec("SELECT version();");
+
+        for (auto row : r) {
+            std::cout << "PostgreSQL version: " << row[0].c_str() << std::endl;
+        } */
+
+
+       /* std::string sql = "INSERT INTO employee (name, age,address) VALUES (" +
+            txn.quote("Test") + ", " + txn.quote(28) +  ", "+ txn.quote("nabeul")  +  ")";
+        txn.exec(sql);
+        txn.commit();*/
+        std::cout << "insert succesfully" << std::endl;
+        {
+            pqxx::result r = txn.exec("select * from employee");
+            for (auto _r : r) {
+                int id = _r["id"].as<int>();
+                std::string name = _r["name"].as<std::string>();
+                int age = _r["age"].as<int>();
+                std::string _addrs = _r["address"].as <std::string>();
+
+
+                std::cout << "--ID: " << id << ", Nom: " << name << ", Age: " << age  <<  "  address " <<  _addrs << std::endl;
+            }
+        }
+        conn.close();
+    }
+    catch (const std::exception& e) {
+        std::cerr << e.what() << std::endl;
+    }
+    std::cout << "Hello World!\n";
+}
+
+// Exécuter le programme : Ctrl+F5 ou menu Déboguer > Exécuter sans débogage
+// Déboguer le programme : F5 ou menu Déboguer > Démarrer le débogage
+
+// Astuces pour bien démarrer : 
+//   1. Utilisez la fenêtre Explorateur de solutions pour ajouter des fichiers et les gérer.
+//   2. Utilisez la fenêtre Team Explorer pour vous connecter au contrôle de code source.
+//   3. Utilisez la fenêtre Sortie pour voir la sortie de la génération et d'autres messages.
+//   4. Utilisez la fenêtre Liste d'erreurs pour voir les erreurs.
+//   5. Accédez à Projet > Ajouter un nouvel élément pour créer des fichiers de code, ou à Projet > Ajouter un élément existant pour ajouter des fichiers de code existants au projet.
+//   6. Pour rouvrir ce projet plus tard, accédez à Fichier > Ouvrir > Projet et sélectionnez le fichier .sln.

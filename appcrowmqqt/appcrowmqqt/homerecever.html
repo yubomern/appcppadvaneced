@@ -1,0 +1,78 @@
+﻿<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>EQMX Receiver</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen p-6">
+    <div class="max-w-4xl mx-auto">
+        <h1 class="text-2xl font-bold mb-4">EQMX Receiver</h1>
+
+        <div class="flex gap-3 mb-4">
+            <div>
+                <input id="r_user" placeholder="username" class="border p-2 rounded" value="testreceiver" />
+            </div>
+            <div>
+                <input id="r_pass" placeholder="login" class="border p-2 rounded" value="testreceiver12" />
+            </div>
+            <div>
+                <button id="btnAuth" class="bg-green-600 text-white p-2 rounded">Login (test)</button>
+            </div>
+        </div>
+
+        <div id="authStatus" class="mb-4 text-sm text-gray-600"></div>
+
+        <div class="bg-white p-4 rounded shadow">
+            <h2 class="font-semibold mb-2">Recent messages</h2>
+            <div id="messages" class="space-y-2 max-h-96 overflow-auto text-sm"></div>
+        </div>
+    </div>
+
+    <script>
+        let authed = false;
+        const authStatus = document.getElementById('authStatus');
+        document.getElementById('btnAuth').addEventListener('click', async () => {
+            const payload = {
+                username: document.getElementById('r_user').value,
+                login: document.getElementById('r_pass').value
+            };
+            const res = await fetch('/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            const j = await res.json();
+            if (j.ok) {
+                authed = true;
+                authStatus.innerText = 'Authenticated ✅';
+            } else {
+                authed = false;
+                authStatus.innerText = 'Auth failed ❌';
+            }
+        });
+
+        async function fetchMessages() {
+            if (!authed) return;
+            try {
+                const res = await fetch('/messages');
+                const arr = await res.json();
+                const container = document.getElementById('messages');
+                container.innerHTML = '';
+                for (let i = 0; i < arr.length; ++i) {
+                    const item = document.createElement('div');
+                    item.className = 'p-2 border rounded';
+                    item.textContent = arr[i];
+                    container.appendChild(item);
+                }
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        // Poll every 1s when authed
+        setInterval(fetchMessages, 1000);
+    </script>
+</body>
+</html>

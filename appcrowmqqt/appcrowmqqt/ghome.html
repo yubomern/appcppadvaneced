@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>EQMX Dashboard</title>
+</head>
+<body>
+    <h1>EQMX Web Dashboard</h1>
+<pre id="log"></pre>
+    <script>
+const log = document.getElementById("log");
+const ws = new WebSocket("ws://" + location.host + "/ws");
+ws.onmessage = e => log.textContent += e.data + "\n";
+    </script>
+</body>
+</html>

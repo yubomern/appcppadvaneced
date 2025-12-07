@@ -1,0 +1,294 @@
+// boosappweb.cpp : Ce fichier contient la fonction 'main'. L'exécution du programme commence et se termine à cet endroit.
+//
+
+#include <iostream>
+#include <string>
+#include <atomic>
+#include <sstream>
+#include <fstream>
+#include <thread>
+#include <chrono>
+#include <mutex>
+#include <ctime>
+#include <vector>
+#include <utility>
+#include <queue>
+#include <condition_variable>
+
+#if defined (_WIN32)
+#include <WinSock2.h>
+#include <WS2tcpip.h>
+#include <Windows.h>
+
+#endif 
+
+// shared atomic var 
+
+std::atomic  <bool> running(true);
+std::atomic<int> counter_file = 0;
+
+//mutex  for safe console output 
+std::mutex _mtx;
+std::condition_variable cv;
+std::queue<int> data_queue;
+bool producer_finished = false;
+
+enum  class StepSocket {
+   START , INIT, CREATE , BIND, LISTEN, SENDER_RECV , COMPLETE ,KILLED = -1
+};
+#pragma comment (lib, "Ws2_32.lib")
+class TcpServer {
+private  : 
+    WSADATA wsdata;
+    int Iresult = 0;
+    SOCKET socket_ = INVALID_SOCKET;
+    sockaddr_in  sock_service;
+    StepSocket steper = StepSocket::START;
+    TcpServer() = default;
+    ~TcpServer() { WSACleanup();  closesocket(socket_); }
+    TcpServer& operator  =(const TcpServer) = delete;
+    void init() {
+        steper = StepSocket::INIT;
+        Iresult = WSAStartup(MAKEWORD(2, 2), &wsdata);
+        if (Iresult != NO_ERROR) {
+            std::cerr << "error  " << std::endl;
+            WSACleanup();
+            steper = StepSocket::KILLED;
+            return;
+        }
+        steper = StepSocket::CREATE;
+    }
+    void create() {
+        socket_ = socket(AF_INET, SOCK_STREAM, 0);
+        if (socket_ == INVALID_SOCKET) {
+            std::cerr << "error openeing   socket" << std::endl;
+            WSACleanup();
+            steper = StepSocket::KILLED;
+            return;
+        }
+        steper = StepSocket::BIND;
+
+    }
+    void bind_address(int port = 8089, std::string host = "127.0.0.1")
+    {
+        sock_service.sin_family = AF_INET;
+        sock_service.sin_addr.s_addr = INADDR_ANY; //inet_pt(host.c_str());
+        sock_service.sin_port = htons(port);
+
+        Iresult = bind(socket_, (sockaddr*)&sock_service, 0);
+        if (Iresult == SOCKET_ERROR) {
+            std::cerr << "failed with error  " << WSAGetLastError() << std::endl;
+            closesocket(socket_);
+            WSACleanup();
+            steper = StepSocket::KILLED;
+            return;
+        }
+        steper = StepSocket::LISTEN;
+        WSACleanup();
+        steper = StepSocket::COMPLETE;
+    }
+
+   
+public  :
+    static TcpServer& instance() {
+        static TcpServer tfg; return tfg;
+    }
+     void runner_socket()   {
+
+        while (steper != StepSocket::COMPLETE) {
+            std::lock_guard <std::mutex> lk_(_mtx);
+
+            if (steper == StepSocket::COMPLETE)break;
+            if (steper != StepSocket::KILLED) {
+                if (steper == StepSocket::INIT)
+                    init();
+                else if (steper == StepSocket::CREATE)
+                    create();
+                else  if (steper == StepSocket::LISTEN)
+                    bind_address(8089, "localhost");
+                else { std::cerr << "error happend" << std::endl; break; }
+            }
+            else { std::cerr << "error happened"; break; }
+        }
+    }
+
+
+    
+
+
+};
+
+void fileReader(const std::string& filename)
+{
+
+    while (running) {
+
+
+        std::ifstream in_(filename);
+        if (!in_) {
+
+            std::lock_guard<std::mutex> lk_(_mtx);
+            std::cerr << "error opening  file " << filename << std::endl;
+
+        }
+        std::string line;
+        while (std::getline(in_, line)) {
+            std::lock_guard < std::mutex > lk_(_mtx);
+            //std::cout << line << std::endl;
+            counter_file++;
+                
+        }
+
+        in_.close();
+        std::this_thread::sleep_for(std::chrono::microseconds(1002));
+
+    }
+}
+
+
+
+void calculator(int a, int b)
+{
+
+    int counter = 0;
+    int result = 0;
+    while (running) {
+        {
+            std::lock_guard <std::mutex> lk_(_mtx);
+            result = a * b;
+            std::cout << " a * b " << result << std::endl;
+        }
+        counter++;
+        std::this_thread::sleep_for(std::chrono::milliseconds(100));
+    }
+}
+
+
+void  logger() {
+    int tick = 0; 
+    while (running) {
+        {
+            std::lock_guard <std::mutex> lk_(_mtx);
+            std::cout << " tikc" << tick++ << std::endl;
+        }
+        std::this_thread::sleep_for(std::chrono::milliseconds(100));
+    }
+}
+
+void lancer_app(const std::string& _cmd)
+{
+    FILE* pfile = NULL;
+
+    std::string line;
+    char buffer[1024];
+    pfile = _popen(_cmd.c_str(), "r"); 
+    if (!pfile) {
+        std::lock_guard <std::mutex> lk_(_mtx);
+        std::cerr << "error running " << std::endl; 
+        return;
+    }
+    while (running) {
+        std::lock_guard <std::mutex> lk_(_mtx);
+        while (fgets(buffer, sizeof(buffer), pfile)) {
+            buffer[std::strcspn(buffer, "\n")] = '\0';
+            //std::cout << " runnig" << buffer << std::endl;
+            line.assign(buffer);
+
+        }
+        std::this_thread::sleep_for(std::chrono::milliseconds(100));
+        _pclose(pfile);
+    }
+
+}
+
+
+void producer_server(int waitingcount  = 10) {
+
+    for (size_t i = 0; i < waitingcount; i++) {
+
+        std::cout << (int)i << std::endl;
+        std::this_thread::sleep_for(std::chrono::milliseconds(100));
+        {
+            std::lock_guard <std::mutex> lk_(_mtx);
+            data_queue.push((int)i);
+
+        }
+        cv.notify_one();
+
+    }
+    {
+        std::lock_guard<std::mutex> lk_(_mtx);
+        producer_finished = true;
+
+    }
+    cv.notify_all();
+}
+
+
+void consumer_(int id) {
+
+    while (true) {
+        std::unique_lock <std::mutex> lk_(_mtx);
+        cv.wait(lk_, [&] {return !data_queue.empty() || producer_finished; });
+
+        if (data_queue.empty() && producer_finished) {
+            std::cout << "id " << id << std::endl;
+            break;
+        }
+        int data = data_queue.front();
+        data_queue.pop();
+        std::cout << "consumer  id" << id <<   " data  " << data;
+        lancer_app("python app_server.py");
+    }
+}
+std::vector  <std::thread> threads;
+
+int main()
+{
+    int a = 10, b = 5;
+    std::string filename = "app.py";
+    TcpServer& tcp = TcpServer::instance();
+
+    int ab = 1;
+    if(ab == 0)
+    threads.emplace_back(&TcpServer::runner_socket , &tcp);
+    else threads.emplace_back([&tcp] {
+        tcp.runner_socket();
+        });
+
+    threads.emplace_back(fileReader, filename);
+    threads.emplace_back(producer_server , 5);
+    threads.emplace_back(consumer_, 1);
+    threads.emplace_back(consumer_, 2);
+    threads.emplace_back(logger);
+    threads.emplace_back(lancer_app, "python testport.py");
+    threads.emplace_back(calculator, a, b);
+    threads.emplace_back(lancer_app, "python app.py");
+
+    threads.emplace_back(lancer_app, "netstat -ano | findstr :5000");
+    threads.emplace_back(lancer_app, "python app_server.py");
+    threads.emplace_back(lancer_app, "python server.py");
+    threads.emplace_back(lancer_app, "python client.py");
+    std::this_thread::sleep_for(std::chrono::seconds(10));
+    std::cout << "begining" << std::endl;
+    running = false;
+
+    for (auto& th : threads)
+        if (th.joinable()) th.join();
+
+
+    std::cout << "Hello World!\n";
+    std::cin >> a;
+    return EXIT_SUCCESS;
+}
+
+// Exécuter le programme : Ctrl+F5 ou menu Déboguer > Exécuter sans débogage
+// Déboguer le programme : F5 ou menu Déboguer > Démarrer le débogage
+
+// Astuces pour bien démarrer : 
+//   1. Utilisez la fenêtre Explorateur de solutions pour ajouter des fichiers et les gérer.
+//   2. Utilisez la fenêtre Team Explorer pour vous connecter au contrôle de code source.
+//   3. Utilisez la fenêtre Sortie pour voir la sortie de la génération et d'autres messages.
+//   4. Utilisez la fenêtre Liste d'erreurs pour voir les erreurs.
+//   5. Accédez à Projet > Ajouter un nouvel élément pour créer des fichiers de code, ou à Projet > Ajouter un élément existant pour ajouter des fichiers de code existants au projet.
+//   6. Pour rouvrir ce projet plus tard, accédez à Fichier > Ouvrir > Projet et sélectionnez le fichier .sln.

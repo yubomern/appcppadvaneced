@@ -1,0 +1,5 @@
+﻿  ewmqXproj.cpp
+C:\Users\hp\Desktop\postgrescpp\ewmqXproj\ewmqXproj\ewmqXproj.cpp(50,8): warning C4101: 'tt' : variable locale non référencée
+  ewmqXproj.vcxproj -> C:\Users\hp\Desktop\postgrescpp\ewmqXproj\x64\Debug\ewmqXproj.exe
+  'pwsh.exe' n'est pas reconnu en tant que commande interne
+  ou externe, un programme exécutable ou un fichier de commandes.

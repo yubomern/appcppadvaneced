@@ -1,0 +1,397 @@
+﻿  ConsoleApplication1.cpp
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\errorhandler.hxx(23,11): error C2429: fonctionnalité de langage 'nested-namespace-definition' exige l'indicateur de compilateur '/std:c++17'
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\version.hxx(30,11): error C2429: fonctionnalité de langage 'nested-namespace-definition' exige l'indicateur de compilateur '/std:c++17'
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\internal\libpq-forward.hxx(22,11): error C2429: fonctionnalité de langage 'nested-namespace-definition' exige l'indicateur de compilateur '/std:c++17'
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(59,11): error C2429: fonctionnalité de langage 'nested-namespace-definition' exige l'indicateur de compilateur '/std:c++17'
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\string_view(12): warning STL4038: The contents of <string_view> are available only with C++17 or later.
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\charconv(12): warning STL4038: The contents of <charconv> are available only with C++17 or later.
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\ranges(11): warning STL4038: The contents of <ranges> are available only with C++20 or later.
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(74,3): warning C4984: 'if constexpr' est une extension de langage C++17
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(76,8): warning C4984: 'if constexpr' est une extension de langage C++17
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(127,44): error C2039: 'string_view' n'est pas membre de 'std'
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\sstream(19,1):
+      voir la déclaration de 'std'
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(127,34): error C7525: les variables inline nécessitent au moins '/std:c++17'
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(127,44): error C2065: 'string_view' : identificateur non déclaré
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(127,56): error C2146: erreur de syntaxe : absence de ')' avant l'identificateur 'x'
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(127,64): error C2039: 'string_view' n'est pas membre de 'std'
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\sstream(19,1):
+      voir la déclaration de 'std'
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(128,1): error C2143: erreur de syntaxe : absence de ';' avant '{'
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(128,1): error C2447: '{' : en-tête de fonction manquant (liste formelle à l'ancien format ?)
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(153,39): error C2039: 'string_view' n'est pas membre de 'std'
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\sstream(19,1):
+      voir la déclaration de 'std'
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(153,39): error C2061: erreur de syntaxe : identificateur 'string_view'
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(161,3): warning C4984: 'if constexpr' est une extension de langage C++17
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(170,3): warning C4984: 'if constexpr' est une extension de langage C++17
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(172,5): warning C4984: 'if constexpr' est une extension de langage C++17
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(175,42): error C3688: suffixe littéral non valide 'sv'; opérateur littéral ou modèle d'opérateur littéral 'operator ""sv' introuvable
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(184,11): error C3688: suffixe littéral non valide 'sv'; opérateur littéral ou modèle d'opérateur littéral 'operator ""sv' introuvable
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(193,3): warning C4984: 'if constexpr' est une extension de langage C++17
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(199,5): warning C4984: 'if constexpr' est une extension de langage C++17
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(202,42): error C3688: suffixe littéral non valide 'sv'; opérateur littéral ou modèle d'opérateur littéral 'operator ""sv' introuvable
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(205,8): warning C4984: 'if constexpr' est une extension de langage C++17
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(166,17): error C3861: 'description' : identificateur introuvable
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(175,64): error C3861: 'description' : identificateur introuvable
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(184,58): error C3861: 'description' : identificateur introuvable
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(202,63): error C3861: 'description' : identificateur introuvable
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(208,59): error C3861: 'description' : identificateur introuvable
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(166,17): error C2065: 'description' : identificateur non déclaré
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(175,64): error C2065: 'description' : identificateur non déclaré
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(184,58): error C2065: 'description' : identificateur non déclaré
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(202,63): error C2065: 'description' : identificateur non déclaré
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(208,59): error C2065: 'description' : identificateur non déclaré
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(292,26): error C2039: 'byte' n'est pas membre de 'std'
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\sstream(19,1):
+      voir la déclaration de 'std'
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(292,26): error C2061: erreur de syntaxe : identificateur 'byte'
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(294,27): error C2039: 'byte' n'est pas membre de 'std'
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\sstream(19,1):
+      voir la déclaration de 'std'
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(294,27): error C2061: erreur de syntaxe : identificateur 'byte'
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(295,23): error C2039: 'byte' n'est pas membre de 'std'
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\sstream(19,1):
+      voir la déclaration de 'std'
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(295,23): error C2061: erreur de syntaxe : identificateur 'byte'
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(296,23): error C2039: 'byte' n'est pas membre de 'std'
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\sstream(19,1):
+      voir la déclaration de 'std'
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(296,23): error C2061: erreur de syntaxe : identificateur 'byte'
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(298,33): error C2039: 'byte' n'est pas membre de 'std'
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\sstream(19,1):
+      voir la déclaration de 'std'
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(298,22): error C4430: spécificateur de type manquant - int est pris en compte par défaut. Remarque : C++ ne prend pas en charge int par défaut
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(298,38): error C2143: erreur de syntaxe : absence de ',' avant '*'
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(310,35): error C2039: 'byte' n'est pas membre de 'std'
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\sstream(19,1):
+      voir la déclaration de 'std'
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(310,24): error C4430: spécificateur de type manquant - int est pris en compte par défaut. Remarque : C++ ne prend pas en charge int par défaut
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(310,40): error C2143: erreur de syntaxe : absence de ',' avant '*'
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(312,21): error C2039: 'byte' n'est pas membre de 'std'
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\sstream(19,1):
+      voir la déclaration de 'std'
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(312,3): error C4430: spécificateur de type manquant - int est pris en compte par défaut. Remarque : C++ ne prend pas en charge int par défaut
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(312,26): error C2143: erreur de syntaxe : absence de ';' avant '*'
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(313,19): error C2039: 'byte' n'est pas membre de 'std'
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\sstream(19,1):
+      voir la déclaration de 'std'
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(313,60): error C2039: 'byte' n'est pas membre de 'std'
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\sstream(19,1):
+      voir la déclaration de 'std'
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(314,3): error C2334: jetons inattendus avant '{' ; corps apparent de la fonction ignoré
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(319,15): error C2039: 'byte' n'est pas membre de 'std'
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\sstream(19,1):
+      voir la déclaration de 'std'
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(319,20): error C2143: erreur de syntaxe : absence de ';' avant '*'
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(319,15): error C4430: spécificateur de type manquant - int est pris en compte par défaut. Remarque : C++ ne prend pas en charge int par défaut
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(319,15): error C2373: 'pqxx::byte_char_traits::byte' : redéfinition ; modificateurs de type différents
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+      C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(312,21):
+      voir la déclaration de 'pqxx::byte_char_traits::byte'
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(320,13): error C2039: 'byte' n'est pas membre de 'std'
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\sstream(19,1):
+      voir la déclaration de 'std'
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(320,36): error C2039: 'byte' n'est pas membre de 'std'
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\sstream(19,1):
+      voir la déclaration de 'std'
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(321,3): error C2334: jetons inattendus avant '{' ; corps apparent de la fonction ignoré
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(325,15): error C2039: 'byte' n'est pas membre de 'std'
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\sstream(19,1):
+      voir la déclaration de 'std'
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(325,20): error C2143: erreur de syntaxe : absence de ';' avant '*'
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(325,15): error C4430: spécificateur de type manquant - int est pris en compte par défaut. Remarque : C++ ne prend pas en charge int par défaut
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(325,15): error C2373: 'pqxx::byte_char_traits::byte' : redéfinition ; modificateurs de type différents
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+      C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(312,21):
+      voir la déclaration de 'pqxx::byte_char_traits::byte'
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(326,13): error C2039: 'byte' n'est pas membre de 'std'
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\sstream(19,1):
+      voir la déclaration de 'std'
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(326,36): error C2039: 'byte' n'est pas membre de 'std'
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\sstream(19,1):
+      voir la déclaration de 'std'
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(327,3): error C2334: jetons inattendus avant '{' ; corps apparent de la fonction ignoré
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(331,15): error C2039: 'byte' n'est pas membre de 'std'
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\sstream(19,1):
+      voir la déclaration de 'std'
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(331,20): error C2143: erreur de syntaxe : absence de ';' avant '*'
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(331,15): error C4430: spécificateur de type manquant - int est pris en compte par défaut. Remarque : C++ ne prend pas en charge int par défaut
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(331,15): error C2373: 'pqxx::byte_char_traits::byte' : redéfinition ; modificateurs de type différents
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+      C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(312,21):
+      voir la déclaration de 'pqxx::byte_char_traits::byte'
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(331,33): error C2039: 'byte' n'est pas membre de 'std'
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\sstream(19,1):
+      voir la déclaration de 'std'
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(331,68): error C2039: 'byte' n'est pas membre de 'std'
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\sstream(19,1):
+      voir la déclaration de 'std'
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(332,3): error C2334: jetons inattendus avant '{' ; corps apparent de la fonction ignoré
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(340,15): error C2039: 'byte' n'est pas membre de 'std'
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\sstream(19,1):
+      voir la déclaration de 'std'
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(340,20): error C3646: 'to_char_type' : spécificateur de substitution inconnu
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(340,33): error C2275: « std::_Narrow_char_traits<char,int>::int_type » : expression attendue au lieu d’un type
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(340,42): error C2146: erreur de syntaxe : absence de ')' avant l'identificateur 'value'
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(340,49): error C2334: jetons inattendus avant '{' ; corps apparent de la fonction ignoré
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(342,36): error C2039: 'byte' n'est pas membre de 'std'
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\sstream(19,1):
+      voir la déclaration de 'std'
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(342,36): error C2061: erreur de syntaxe : identificateur 'byte'
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(294,67): error C2065: 'a' : identificateur non déclaré
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(294,71): error C2065: 'b' : identificateur non déclaré
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(295,53): error C2065: 'a' : identificateur non déclaré
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(295,58): error C2065: 'b' : identificateur non déclaré
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(296,53): error C2065: 'a' : identificateur non déclaré
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(296,57): error C2065: 'b' : identificateur non déclaré
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(300,24): error C2065: 'a' : identificateur non déclaré
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(300,27): error C2065: 'b' : identificateur non déclaré
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(300,30): error C2065: 'size' : identificateur non déclaré
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(342,66): error C2065: 'value' : identificateur non déclaré
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(359,23): error C7525: les variables inline nécessitent au moins '/std:c++17'
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(360,32): error C2039: 'byte' n'est pas membre de 'std'
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\sstream(19,1):
+      voir la déclaration de 'std'
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(360,32): error C2065: 'byte' : identificateur non déclaré
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(360,3): error C2923: pqxx::has_generic_char_traits' : 'byte' n'est pas un argument de type modèle valide pour le paramètre 'TYPE'.
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+      C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(360,32):
+      voir la déclaration de 'byte'
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(360,3): error C2976: 'pqxx::has_generic_char_traits' : nombre d'arguments modèle insuffisant
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+      C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(351,8):
+      voir la déclaration de 'pqxx::has_generic_char_traits'
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(360,39): error C2955: 'pqxx::has_generic_char_traits' : l'utilisation de classe modèle requiert une liste d'arguments modèle
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+      C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(351,8):
+      voir la déclaration de 'pqxx::has_generic_char_traits'
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(374,57): error C2039: 'byte' n'est pas membre de 'std'
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\sstream(19,1):
+      voir la déclaration de 'std'
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(374,57): error C2065: 'byte' : identificateur non déclaré
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(374,39): error C2923: std::basic_string' : 'byte' n'est pas un argument de type modèle valide pour le paramètre '_Elem'.
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+      C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(374,57):
+      voir la déclaration de 'byte'
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(374,39): error C2976: 'std::basic_string' : nombre d'arguments modèle insuffisant
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\xstring(541,7):
+      voir la déclaration de 'std::basic_string'
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(375,26): error C2039: 'byte' n'est pas membre de 'std'
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\sstream(19,1):
+      voir la déclaration de 'std'
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(375,26): error C2065: 'byte' : identificateur non déclaré
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(375,8): error C2923: std::basic_string' : 'byte' n'est pas un argument de type modèle valide pour le paramètre '_Elem'.
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+      C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(375,26):
+      voir la déclaration de 'byte'
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(375,8): error C2976: 'std::basic_string' : nombre d'arguments modèle insuffisant
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\xstring(541,7):
+      voir la déclaration de 'std::basic_string'
+  
+C:\Users\hp\Desktop\cproject\crowwebb\vcpkg\installed\x64-windows\include\pqxx\util.hxx(375,8): error C1003: le nombre d'erreurs est supérieur à 100 ; arrêt de la compilation
+  (compiler le fichier source 'ConsoleApplication1.cpp')
+  

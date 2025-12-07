@@ -1,0 +1,101 @@
+// ConsoleApplication2.cpp : Ce fichier contient la fonction 'main'. L'exécution du programme commence et se termine à cet endroit.
+//
+#include "Include.h"
+#include <iostream>
+#include <sstream>
+#include  <fstream>
+
+#if defined (_WIN32)
+#include  <WinSock2.h>
+#include <WS2tcpip.h>
+#include  <Windows.h>
+#endif 
+static int glob_file_couner = 0;
+
+void excute_file(ThreadSafeQueue& ts,const std::string &filename) {
+
+
+    auto poss = filename.find("python");
+    size_t csize = std::string("python").size();
+    std::string _file_app = filename.substr(poss + csize +1 );
+
+    std::ifstream if_(_file_app);
+    if (!if_) {
+        std::cerr << "error opening commande " << _file_app << std::endl;
+        return; 
+    }
+
+
+    size_t j = 0 , i =  0;
+
+    std::string file_;
+    FILE* fpipe = _popen(filename.c_str(), "r");
+    std::filebuf buf(fpipe);
+   
+
+
+    while (fgets((char *) file_.c_str() , sizeof(file_.c_str()), fpipe)) {
+        std::cout << file_ << std::endl;
+        ts.push(j);
+        j++; 
+        glob_file_couner++;
+    }
+    _pclose(fpipe);
+
+
+}
+
+
+void producer_(ThreadSafeQueue& s) {
+
+    for (int i = 0; i < 100; i++) {
+        s.push(i);
+        std::this_thread::sleep_for(std::chrono::milliseconds(100));
+    }
+}
+
+void _consumerFile(ThreadSafeQueue& ts) {
+
+    int value_;
+
+    for (int i = 0; i < glob_file_couner; i++) {
+        ts.wait_and_pop(value_);
+        std::cout << "consumer _file" << value_ <<std::endl;
+    }
+}
+
+void consumer_(ThreadSafeQueue& s) {
+    int value_; 
+    for (int i= 0; i < 100; i++) {
+
+        s.wait_and_pop(value_);
+        std::cout << "consumer " << value_ << std::endl;
+
+    }
+}
+int main()
+{
+    ThreadSafeQueue ts;
+    std::string film = "python app.py";
+    std::thread t1(producer_, std::ref(ts));
+    std::thread t2 (consumer_, std::ref(ts));
+    std::thread t3(excute_file, std::ref(ts),film);
+    std::thread t4(_consumerFile, std::ref(ts));
+    t1.join();
+    t2.join();
+    t3.join();
+    t4.join();
+
+    std::cout << "Hello World!\n";
+}
+
+// Exécuter le programme : Ctrl+F5 ou menu Déboguer > Exécuter sans débogage
+// Déboguer le programme : F5 ou menu Déboguer > Démarrer le débogage
+
+// Astuces pour bien démarrer : 
+//   1. Utilisez la fenêtre Explorateur de solutions pour ajouter des fichiers et les gérer.
+//   2. Utilisez la fenêtre Team Explorer pour vous connecter au contrôle de code source.
+//   3. Utilisez la fenêtre Sortie pour voir la sortie de la génération et d'autres messages.
+//   4. Utilisez la fenêtre Liste d'erreurs pour voir les erreurs.
+//   5. Accédez à Projet > Ajouter un nouvel élément pour créer des fichiers de code, ou à Projet > Ajouter un élément existant pour ajouter des fichiers de code existants au projet.
+//   6. Pour rouvrir ce projet plus tard, accédez à Fichier > Ouvrir > Projet et sélectionnez le fichier .sln.

@@ -1,0 +1,89 @@
+﻿<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>EQMX Dashboard</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen p-6">
+    <div class="max-w-4xl mx-auto">
+        <h1 class="text-2xl font-bold mb-4">EQMX Dashboard</h1>
+
+        <div class="grid grid-cols-2 gap-4 mb-4">
+            <div class="bg-white p-4 rounded shadow">
+                <h2 class="font-semibold">Connected Clients</h2>
+                <div id="clientCount" class="text-3xl font-bold mt-4">0</div>
+            </div>
+
+            <div class="bg-white p-4 rounded shadow">
+                <h2 class="font-semibold">Quick Command</h2>
+                <input id="d_device" placeholder="Device ID" class="border p-2 rounded w-full mb-2" />
+                <input id="d_client" placeholder="Client ID" class="border p-2 rounded w-full mb-2" />
+                <input id="d_partition" placeholder="Partition" class="border p-2 rounded w-full mb-2" />
+                <input id="d_cmd" placeholder="Command arg" class="border p-2 rounded w-full mb-2" />
+                <button id="btnQuick" class="bg-blue-600 text-white p-2 rounded w-full">Send Command</button>
+                <div id="quickStatus" class="mt-2 text-sm text-gray-600"></div>
+            </div>
+        </div>
+
+        <div class="bg-white p-4 rounded shadow">
+            <h2 class="font-semibold mb-2">Live Messages</h2>
+            <div id="live" class="space-y-2 max-h-96 overflow-auto text-sm"></div>
+        </div>
+    </div>
+
+    <script>
+        async function fetchClients() {
+            try {
+                const res = await fetch('/clients');
+                const j = await res.json();
+                document.getElementById('clientCount').innerText = j.count;
+            } catch (e) { }
+        }
+
+        async function fetchMessages() {
+            try {
+                const res = await fetch('/messages');
+                const arr = await res.json();
+                const con = document.getElementById('live');
+                con.innerHTML = '';
+                for (let i = 0; i < arr.length; i++) {
+                    const d = document.createElement('div');
+                    d.className = 'p-2 border rounded';
+                    d.textContent = arr[i];
+                    con.appendChild(d);
+                }
+            } catch (e) { }
+        }
+
+        setInterval(fetchClients, 1000);
+        setInterval(fetchMessages, 1000);
+
+        document.getElementById('btnQuick').addEventListener('click', async () => {
+            const payload = {
+                username: "testsender",
+                login: "sender12",
+                IDCodeAppariel: document.getElementById('d_device').value,
+                IDClient: document.getElementById('d_client').value,
+                IDPARTITION: document.getElementById('d_partition').value,
+                arg: document.getElementById('d_cmd').value
+            };
+            const st = document.getElementById('quickStatus');
+            st.innerText = 'Sending...';
+            try {
+                const res = await fetch('/send', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const txt = await res.text();
+                if (res.status === 200) st.innerText = 'Sent ✅';
+                else st.innerText = 'Error: ' + res.status + ' - ' + txt;
+            } catch (e) {
+                st.innerText = 'Network error';
+            }
+        });
+    </script>
+</body>
+</html>
